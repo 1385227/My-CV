@@ -1,0 +1,69 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 3330 >>
+stream
+BT 0.043 0.067 0.125 rg /F1 26 Tf 1 0 0 1 56 770 Tm (James Carter) Tj ET
+BT 0.055 0.647 0.914 rg /F1 11.5 Tf 1 0 0 1 56 750 Tm (Full Stack Developer) Tj ET
+BT 0.36 0.4 0.45 rg /F2 9 Tf 1 0 0 1 56 734 Tm (Toronto, Canada  |  hello@jamescarter.dev  |  +1 \(647\) 123-4567  |  jamescarter.dev) Tj ET
+0.75 0.79 0.84 RG 0.9 w 56 718 m 539 718 l S
+BT 0.055 0.647 0.914 rg /F1 9.5 Tf 1 0 0 1 56 706 Tm (PROFILE) Tj ET
+0.88 0.9 0.93 RG 0.5 w 56 701 m 539 701 l S
+BT 0.15 0.19 0.26 rg /F2 9.5 Tf 1 0 0 1 56 687 Tm (Full stack developer with five years of experience shipping production web products) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9.5 Tf 1 0 0 1 56 674 Tm (end to end: React and Next.js interfaces, Node.js and Laravel APIs, and the) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9.5 Tf 1 0 0 1 56 661 Tm (performance work that keeps both fast. Comfortable owning a feature from schema) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9.5 Tf 1 0 0 1 56 648 Tm (design through to deploy.) Tj ET
+BT 0.055 0.647 0.914 rg /F1 9.5 Tf 1 0 0 1 56 627 Tm (EXPERIENCE) Tj ET
+0.88 0.9 0.93 RG 0.5 w 56 622 m 539 622 l S
+BT 0.043 0.067 0.125 rg /F1 10.5 Tf 1 0 0 1 56 608 Tm (Senior Full Stack Developer - Northwind Commerce) Tj ET
+BT 0.45 0.49 0.55 rg /F2 8.5 Tf 1 0 0 1 56 596 Tm (2022 - Present  |  Toronto, Canada) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9 Tf 1 0 0 1 62 584 Tm (- Rebuilt a headless Shopify storefront in React, lifting mobile conversion 18%.) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9 Tf 1 0 0 1 62 572 Tm (- Led the Node.js fulfillment service that handles 12k orders a month.) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9 Tf 1 0 0 1 62 560 Tm (- Introduced a CI performance budget keeping LCP under 1.8s on 4G.) Tj ET
+BT 0.043 0.067 0.125 rg /F1 10.5 Tf 1 0 0 1 56 544 Tm (Full Stack Developer - Lumen Studio) Tj ET
+BT 0.45 0.49 0.55 rg /F2 8.5 Tf 1 0 0 1 56 532 Tm (2020 - 2022  |  Toronto, Canada) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9 Tf 1 0 0 1 62 520 Tm (- Delivered eleven client sites on Next.js with a shared Tailwind design system.) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9 Tf 1 0 0 1 62 508 Tm (- Built a Laravel reporting API over 3M rows with sub-200ms queries.) Tj ET
+BT 0.043 0.067 0.125 rg /F1 10.5 Tf 1 0 0 1 56 492 Tm (Front End Developer - Pixel & Co) Tj ET
+BT 0.45 0.49 0.55 rg /F2 8.5 Tf 1 0 0 1 56 480 Tm (2019 - 2020  |  Remote) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9 Tf 1 0 0 1 62 468 Tm (- Shipped accessible Vue.js dashboards for logistics and finance teams.) Tj ET
+BT 0.055 0.647 0.914 rg /F1 9.5 Tf 1 0 0 1 56 444 Tm (SKILLS) Tj ET
+0.88 0.9 0.93 RG 0.5 w 56 439 m 539 439 l S
+BT 0.15 0.19 0.26 rg /F2 9.5 Tf 1 0 0 1 56 425 Tm (Languages    JavaScript \(ES2023\), TypeScript, PHP, SQL) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9.5 Tf 1 0 0 1 56 412 Tm (Front end    React, Next.js, Vue, Tailwind CSS, WCAG AA accessibility) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9.5 Tf 1 0 0 1 56 399 Tm (Back end     Node.js, Express, Laravel, REST, GraphQL, PostgreSQL, MySQL) Tj ET
+BT 0.15 0.19 0.26 rg /F2 9.5 Tf 1 0 0 1 56 386 Tm (Tooling      Vite, Docker, GitHub Actions, Playwright, Figma) Tj ET
+BT 0.055 0.647 0.914 rg /F1 9.5 Tf 1 0 0 1 56 365 Tm (EDUCATION) Tj ET
+0.88 0.9 0.93 RG 0.5 w 56 360 m 539 360 l S
+BT 0.043 0.067 0.125 rg /F1 10.5 Tf 1 0 0 1 56 346 Tm (BSc Computer Science - University of Toronto) Tj ET
+BT 0.45 0.49 0.55 rg /F2 8.5 Tf 1 0 0 1 56 334 Tm (2015 - 2019  |  Toronto, Canada) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000353 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3832
+%%EOF
