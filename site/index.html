@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>میلاد سلطانی | طراح و توسعه‌دهنده فول‌استک وب</title>
+  <meta name="description" content="توسعه‌دهنده فول‌استک که به ساخت اپلیکیشن‌های وب تمیز، کاربردی و مقیاس‌پذیر علاقه دارد.">
+  <meta name="theme-color" content="#09080c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b1526'/%3E%3Crect x='9' y='9' width='14' height='14' rx='4' fill='%238b7bd8' transform='rotate(20 16 16)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script>document.documentElement.classList.add("js", "is-loading");</script>
+</head>
+<body>
+
+  <!-- صفحه بارگذاری -->
+  <div class="loader" id="loader" role="status" aria-label="در حال بارگذاری">
+    <div class="loader-inner">
+      <p class="loader-name"><span data-text="firstName">میلاد</span> <span class="accent" data-text="lastName">سلطانی</span></p>
+      <p class="loader-job" data-text="job"></p>
+      <p class="loader-percent" id="loader-percent" aria-hidden="true">۰</p>
+      <div class="loader-bar"><i id="loader-bar"></i></div>
+    </div>
+  </div>
+
+  <!-- منو -->
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#home" data-text="firstName">میلاد</a>
+    <nav class="nav-links" aria-label="منوی اصلی">
+      <a href="#home">خانه</a>
+      <a href="#about">درباره</a>
+      <a href="#skills">تکنولوژی‌ها</a>
+      <a href="#roadmap">نقشه راه</a>
+      <a href="#projects">پروژه‌ها</a>
+      <a href="#contact">تماس</a>
+    </nav>
+    <a class="btn btn-light nav-hire" href="#contact">استخدام</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="باز کردن منو">
+      <i></i><i></i>
+    </button>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" inert></div>
+
+  <main>
+    <!-- بخش اول: چرخش سر با اسکرول -->
+    <section class="hero" id="home">
+      <div class="hero-stage" id="hero-stage">
+        <canvas class="hero-canvas" id="hero-canvas" role="img" aria-label="تصویر میلاد سلطانی که با اسکرول می‌چرخد"></canvas>
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <div class="hero-main">
+            <h1 class="hero-hello">سلام، من <span data-text="firstName">میلاد</span> هستم</h1>
+            <div class="hero-titles" id="hero-titles"></div>
+          </div>
+          <div class="hero-texts" id="hero-texts"></div>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#projects">مشاهده نمونه‌کارها</a>
+            <a class="btn btn-dark" href="#contact">تماس با من</a>
+          </div>
+          <p class="hero-hint"><i></i>برای مرور اسکرول کنید</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="after-hero">
+      <!-- درباره -->
+      <section class="section about wrap" id="about">
+        <div class="about-photo" data-reveal>
+          <div class="glow"><i></i><i></i></div>
+          <figure class="photo-card">
+            <img src="assets/portrait.webp" width="900" height="1128" alt="پرتره میلاد سلطانی">
+            <figcaption><i class="dot"></i><span data-text="available"></span></figcaption>
+          </figure>
+        </div>
+        <div class="about-copy">
+          <h2 class="title" data-reveal>سلام، من <span class="accent nowrap" data-text="fullName"></span> هستم</h2>
+          <p class="lead" data-reveal data-text="about"></p>
+          <ul class="facts" id="facts"></ul>
+        </div>
+      </section>
+
+      <!-- تکنولوژی‌ها -->
+      <section class="section skills" id="skills">
+        <h2 class="title wrap center" data-reveal>تکنولوژی‌هایی که با آن‌ها کار می‌کنم</h2>
+        <div class="marquees" id="marquees" data-reveal></div>
+      </section>
+
+      <!-- نقشه راه -->
+      <section class="section roadmap wrap" id="roadmap">
+        <h2 class="title" data-reveal>نقشه راه اجرایی</h2>
+        <ol class="steps" id="steps"></ol>
+      </section>
+
+      <!-- پروژه‌ها -->
+      <section class="section projects" id="projects">
+        <div class="projects-head wrap">
+          <h2 class="title" data-reveal>پروژه‌های منتخب</h2>
+          <div class="projects-nav" data-reveal>
+            <button type="button" id="project-prev" aria-label="پروژه قبلی">→</button>
+            <button type="button" id="project-next" aria-label="پروژه بعدی">←</button>
+          </div>
+        </div>
+        <div class="projects-track" id="projects-track" tabindex="0" role="region" aria-label="فهرست پروژه‌ها"></div>
+      </section>
+
+      <!-- تماس -->
+      <section class="section contact wrap" id="contact">
+        <div class="contact-visual" data-reveal>
+          <span class="contact-word" aria-hidden="true">تماس</span>
+          <div class="glow"><i></i><i></i></div>
+          <div class="glass">
+            <h2 class="title">بیایید چیزی فوق‌العاده بسازیم.</h2>
+            <div class="code" aria-hidden="true">
+              <div class="code-bar"><i></i><i></i><i></i><span dir="ltr">payload_preview.json</span></div>
+              <div class="code-body">
+                <p class="brace">{</p>
+                <p class="row"><b>فرستنده</b><span id="code-sender"></span></p>
+                <p class="row"><b>ایمیل</b><span id="code-email"></span></p>
+                <p class="row"><b>پیام</b><span id="code-message"></span></p>
+                <p class="brace">}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="form" id="form" novalidate data-reveal>
+          <div class="field">
+            <label for="f-first">نام</label>
+            <input id="f-first" name="first" autocomplete="given-name" aria-describedby="e-first">
+            <p class="error" id="e-first"></p>
+          </div>
+          <div class="field">
+            <label for="f-last">نام خانوادگی</label>
+            <input id="f-last" name="last" autocomplete="family-name" aria-describedby="e-last">
+            <p class="error" id="e-last"></p>
+          </div>
+          <div class="field wide">
+            <label for="f-email">ایمیل</label>
+            <input id="f-email" name="email" type="email" dir="ltr" autocomplete="email" aria-describedby="e-email">
+            <p class="error" id="e-email"></p>
+          </div>
+          <div class="field wide">
+            <label for="f-message">پیام</label>
+            <textarea id="f-message" name="message" rows="5" aria-describedby="e-message"></textarea>
+            <p class="error" id="e-message"></p>
+          </div>
+          <div class="field wide">
+            <label class="check"><input id="f-consent" name="consent" type="checkbox" aria-describedby="e-consent"><span>موافقم که اطلاعاتم برای پاسخ به این پیام استفاده شود.</span></label>
+            <p class="error" id="e-consent"></p>
+          </div>
+          <button class="btn btn-light wide" type="submit">ارسال پیام</button>
+          <p class="form-status wide" id="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <!-- فوتر -->
+      <footer class="footer wrap">
+        <div class="footer-cols">
+          <p data-reveal><small>تخصص</small><span data-text="job"></span></p>
+          <p data-reveal><small>وضعیت</small><span class="green"><i class="dot"></i><span data-text="available"></span></span></p>
+          <p data-reveal><small>شهر</small><span data-text="city"></span></p>
+        </div>
+        <p class="footer-name" data-reveal data-text="firstName"></p>
+        <div class="footer-end">
+          <a href="#home">برگشت به بالا ↑</a>
+          <span>© <span data-text="year"></span> <span data-text="fullName"></span>؛ همه حقوق محفوظ است.</span>
+          <a data-email dir="ltr"></a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <noscript><p class="noscript">برای دیدن کامل این سایت، جاوااسکریپت مرورگر را روشن کنید.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
