@@ -38,28 +38,64 @@
 
   form.addEventListener("input", (e) => {
     preview();
-    status.textContent = "";
+    say("");
     if (e.target.getAttribute("aria-invalid") === "true") check(e.target.name);
   });
 
-  form.addEventListener("submit", (e) => {
+  const button = form.querySelector('button[type="submit"]');
+  let sending = false;
+
+  function say(text, type) {
+    status.className = `form-status wide${type ? ` is-${type}` : ""}`;
+    status.textContent = text;
+  }
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const wrong = Object.keys(rules).filter((name) => !check(name));
     if (wrong.length) {
-      status.textContent = "";
+      say("");
       field[wrong[0]].focus();
       return;
     }
-    const sender = `${value("first")} ${value("last")}`;
-    const subject = `پیام تازه از ${sender}`;
-    const body = `${value("message")}\n\n${sender}\n${value("email")}`.replace(/\r?\n/g, "\r\n");
-    const url = `mailto:${window.SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (sending) return;
 
-    const link = document.createElement("a");
-    link.href = url;
-    link.textContent = "اینجا را بزنید";
-    status.replaceChildren("پیام شما در برنامه ایمیل آماده است. اگر باز نشد، ", link, ".");
-    location.href = url;
+    const sender = `${value("first")} ${value("last")}`;
+    sending = true;
+    button.disabled = true;
+    button.textContent = "در حال ارسال…";
+    say("");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: window.SITE.web3formsKey,
+          subject: `پیام تازه از ${sender}`,
+          from_name: sender,
+          name: sender,
+          email: value("email"),
+          message: value("message"),
+        }),
+      });
+      const result = await response.json();
+      if (!result.success) throw new Error(result.message || "failed");
+
+      form.reset();
+      preview();
+      say("پیام شما با موفقیت ارسال شد. ممنون که نوشتید؛ به‌زودی پاسخ می‌دهم.", "success");
+    } catch (error) {
+      const link = document.createElement("a");
+      link.href = `mailto:${window.SITE.email}`;
+      link.textContent = "اینجا را بزنید";
+      say("پیام ارسال نشد. لطفاً یک بار دیگر تلاش کنید یا ", "error");
+      status.append(link, ".");
+    } finally {
+      sending = false;
+      button.disabled = false;
+      button.textContent = "ارسال پیام";
+    }
   });
 
   preview();
