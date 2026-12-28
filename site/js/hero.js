@@ -43,7 +43,9 @@
         requestDraw();
       };
       img.onerror = finish;
-      img.src = `assets/frames/${name}/frame-${String(i + 1).padStart(3, "0")}.webp`;
+      // در نسخه تک‌فایل، تصویرها به‌صورت داده داخل صفحه هستند
+      const inline = window.FRAMES && window.FRAMES[name] && window.FRAMES[name][i];
+      img.src = inline || `assets/frames/${name}/frame-${String(i + 1).padStart(3, "0")}.webp`;
     });
     return list;
   }
