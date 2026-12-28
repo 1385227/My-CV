@@ -1,0 +1,102 @@
+/* بخش اول. اندازه‌های --side و --face-end را hero.js از روی تصویر حساب می‌کند */
+.hero { height: 520vh; }
+.hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero-canvas {
+  position: absolute;
+  -webkit-mask-image: linear-gradient(90deg, transparent 3%, #000 30%, #000 70%, transparent 97%), linear-gradient(transparent, #000 12%);
+  mask-image: linear-gradient(90deg, transparent 3%, #000 30%, #000 70%, transparent 97%), linear-gradient(transparent, #000 12%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.hero-shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(transparent, var(--bg));
+  pointer-events: none;
+}
+.hero-copy { position: absolute; inset: 0; }
+
+.hero-main {
+  position: absolute;
+  top: 50%;
+  right: var(--pad);
+  width: var(--side, 30vw);
+  transform: translateY(-58%);
+}
+.hero-hello { margin-bottom: 6px; color: #d9d2f3; font-size: clamp(17px, 1.6vw, 25px); font-weight: 500; }
+.hero-titles, .hero-texts { display: grid; }
+.hero-title, .hero-text { grid-area: 1 / 1; }
+.hero-title {
+  font-size: calc(var(--side, 30vw) / 5.8);
+  font-weight: 900;
+  line-height: 1.32;
+  text-shadow: var(--edge);
+  white-space: nowrap;
+}
+/* هر خط پنجره خودش را دارد؛ فاصله اضافه برای نقطه‌ها و سایه حروف است */
+.hero-title > span { display: block; overflow: hidden; padding: 0 .1em .3em; margin: 0 -.1em -.3em; }
+.hero-title > span > span { display: block; transition: transform .75s var(--ease), opacity .4s; }
+.hero-title > span + span > span { transition-delay: .07s; }
+.hero-title.is-past > span > span { transform: translateY(-125%); opacity: 0; }
+.hero-title.is-next > span > span { transform: translateY(125%); opacity: 0; }
+
+.hero-texts { position: absolute; top: 46%; left: var(--pad); width: min(var(--side, 26vw), 330px); }
+.hero-text { color: #ddd8e8; font-size: clamp(16px, 1.35vw, 20px); transition: transform .7s var(--ease), opacity .45s; }
+.hero-text.is-past { transform: translateY(-36px); opacity: 0; }
+.hero-text.is-next { transform: translateY(36px); opacity: 0; }
+
+.hero-actions { position: absolute; bottom: clamp(20px, 5vh, 48px); left: var(--pad); display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-hint {
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(24px, 6vh, 58px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.hero-hint i { width: 2px; height: 34px; border-radius: 2px; background: linear-gradient(#fff, transparent); animation: hint 2s ease-in-out infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 60% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+
+/* صفحه‌های عمودی: تصویر بالا، نوشته‌ها پایین صورت */
+@media (max-aspect-ratio: 1/1) {
+  .hero { height: 440vh; }
+  .hero-shade { top: calc(var(--face-end, 50svh) - 20px); height: auto; background: linear-gradient(transparent, var(--bg) 130px); }
+  .hero-copy {
+    inset: var(--face-end, 50svh) 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 6px;
+    padding: 4px var(--pad) max(14px, env(safe-area-inset-bottom));
+  }
+  .hero-main, .hero-texts, .hero-actions, .hero-hint { position: static; width: auto; transform: none; }
+  .hero-hello { margin: 0; line-height: 1.6; }
+  .hero-title { font-size: min(14.5vw, 7.4svh); line-height: 1.24; }
+  .hero-text { max-width: 34em; font-size: clamp(15px, 2.2vw, 20px); line-height: 1.75; }
+  .hero-actions { flex-wrap: nowrap; }
+  .hero-actions .btn { padding-inline: clamp(14px, 4.6vw, 26px); min-height: 48px; font-size: 15px; }
+  .hero-hint { font-size: 13px; line-height: 1.5; }
+  .hero-hint i { height: 20px; }
+}
+
+/* گوشی افقی */
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .hero-main { transform: translateY(-62%); }
+  .hero-texts { top: 24%; }
+  .hero-text { font-size: 14px; }
+  .hero-actions .btn { min-height: 42px; padding-inline: 16px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: 300vh; }
+}
