@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Real Estate — Luxury Villas & Sea-View Residences in Turkey</title>
+<meta name="description" content="Mi Real Estate — luxury villas, sea-view residences and investment properties in Istanbul, Antalya, Bodrum and Izmir. Interactive 3D tours, Turkish citizenship advisory.">
+<meta name="theme-color" content="#09080c">
+<meta property="og:title" content="Mi Real Estate — Luxury Residences in Turkey">
+<meta property="og:description" content="Bosphorus villas, Aegean estates and sea-view penthouses with interactive 3D walkthroughs.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309080c'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23d4af37' text-anchor='middle'%3EMi%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Mi Real Estate — single-file luxury experience
+   Sections: tokens · base · header · hero · 3D HUD · search · listings ·
+             modal · calculator · forms · footer · responsive · RTL
+   ========================================================================== */
+
+/* ---------- 1. Design tokens ---------- */
+:root{
+  --obsidian:#09080c;
+  --obsidian-2:#0d0c12;
+  --obsidian-3:#121019;
+  --gold:#d4af37;
+  --gold-soft:#e9d18a;
+  --gold-deep:#a5812a;
+  --white:#f8f6f1;
+  --muted:rgba(248,246,241,.62);
+  --muted-2:rgba(248,246,241,.44);
+  --glass:rgba(255,255,255,.045);
+  --glass-2:rgba(255,255,255,.075);
+  --stroke:rgba(212,175,55,.22);
+  --stroke-soft:rgba(255,255,255,.09);
+  --radius:20px;
+  --radius-sm:12px;
+  --shadow:0 30px 80px -30px rgba(0,0,0,.85);
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-fa:"Vazirmatn",Tahoma,system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --pad-x:clamp(18px,5vw,90px);
+}
+
+/* ---------- 2. Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--obsidian);color:var(--white);
+  font-family:var(--font-ui);font-weight:300;line-height:1.65;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+html[dir="rtl"] body{font-family:var(--font-fa);line-height:1.85}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:400;line-height:1.1}
+p{margin:0}
+::selection{background:rgba(212,175,55,.32);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.eyebrow{
+  font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;margin:0 0 14px;
+}
+html[dir="rtl"] .eyebrow{letter-spacing:.12em;font-family:var(--font-fa)}
+.display{font-family:var(--font-display);font-weight:300;letter-spacing:-.01em}
+html[dir="rtl"] .display{font-family:var(--font-fa);letter-spacing:0}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 26px;border-radius:999px;border:1px solid transparent;
+  font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
+  transition:transform .35s var(--ease),background .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
+  white-space:nowrap;background:none;
+}
+html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.88rem}
+.btn-gold{background:linear-gradient(135deg,var(--gold-soft),var(--gold) 45%,var(--gold-deep));color:#17130a;box-shadow:0 12px 34px -14px rgba(212,175,55,.85)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 44px -14px rgba(212,175,55,.95)}
+.btn-ghost{border-color:rgba(255,255,255,.28);color:var(--white);background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft);transform:translateY(-2px)}
+.btn:disabled{opacity:.6;cursor:progress;transform:none}
+
+.glass{
+  background:var(--glass);border:1px solid var(--stroke-soft);
+  backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);
+  box-shadow:var(--shadow);
+}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ---------- 3. Header ---------- */
+.site-header{
+  position:fixed;inset-inline:0;top:0;z-index:90;
+  display:flex;align-items:center;gap:clamp(12px,2.4vw,40px);
+  padding:20px var(--pad-x);
+  transition:padding .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.site-header.is-stuck{
+  padding-block:12px;background:rgba(9,8,12,.78);
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  border-bottom-color:rgba(212,175,55,.18);
+}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand-mark{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--font-display);font-size:1.32rem;letter-spacing:.02em;
+  color:var(--gold);border:1px solid rgba(212,175,55,.55);
+  background:radial-gradient(circle at 30% 20%,rgba(212,175,55,.22),transparent 70%);
+  box-shadow:inset 0 0 18px rgba(212,175,55,.16);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:var(--font-display);font-size:1.06rem;letter-spacing:.16em;text-transform:uppercase;color:var(--white)}
+html[dir="rtl"] .brand-name{font-family:var(--font-fa);letter-spacing:0;font-size:1rem}
+.brand-tag{font-size:.54rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+html[dir="rtl"] .brand-tag{letter-spacing:.14em}
+
+.nav{display:flex;align-items:center;gap:clamp(14px,2vw,32px);margin-inline-start:auto}
+.nav a{
+  font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  position:relative;padding-block:4px;transition:color .3s var(--ease);
+}
+html[dir="rtl"] .nav a{letter-spacing:0;text-transform:none;font-size:.9rem}
+.nav a::after{
+  content:"";position:absolute;inset-inline:0;bottom:-2px;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:inline-start;
+  transition:transform .4s var(--ease);
+}
+.nav a:hover{color:var(--white)}
+.nav a:hover::after{transform:scaleX(1)}
+
+.header-actions{display:flex;align-items:center;gap:14px}
+.lang-toggle{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.04);
+  border:1px solid var(--stroke-soft);border-radius:999px;padding:7px 13px;
+  font-size:.74rem;letter-spacing:.08em;transition:border-color .3s,background .3s;
+}
+.lang-toggle:hover{border-color:var(--gold);background:rgba(212,175,55,.08)}
+.lang-opt{color:var(--muted-2);transition:color .3s}
+.lang-opt.is-active{color:var(--gold);font-weight:600}
+.lang-sep{color:rgba(255,255,255,.2);font-size:.7rem}
+.header-cta{padding:11px 20px;font-size:.72rem}
+
+.nav-burger{display:none;width:44px;height:44px;border:1px solid var(--stroke-soft);border-radius:50%;background:rgba(255,255,255,.04);position:relative}
+.nav-burger span{position:absolute;inset-inline:12px;height:1.5px;background:var(--white);transition:transform .35s var(--ease),opacity .3s}
+.nav-burger span:first-child{top:18px}
+.nav-burger span:last-child{top:25px}
+.nav-burger[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:85;background:rgba(9,8,12,.96);
+  backdrop-filter:blur(24px);display:flex;flex-direction:column;justify-content:center;
+  gap:6px;padding:90px var(--pad-x) 40px;
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+}
+.mobile-menu.is-open{opacity:1;pointer-events:auto}
+.mobile-menu a{
+  font-family:var(--font-display);font-size:2rem;padding-block:10px;
+  border-bottom:1px solid rgba(255,255,255,.07);color:var(--white);
+}
+html[dir="rtl"] .mobile-menu a{font-family:var(--font-fa);font-size:1.6rem}
+
+/* ---------- 4. Hero + 3D scene ---------- */
+.hero{
+  position:relative;min-height:100svh;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:120px var(--pad-x) 58px;isolation:isolate;
+  background:radial-gradient(120% 80% at 70% 10%,#1b2130 0%,#0b0a10 55%,#09080c 100%);
+}
+#villa-canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;
+  touch-action:pan-y;cursor:grab;
+}
+#villa-canvas.is-dragging{cursor:grabbing}
+.hero-fallback{position:absolute;inset:0;z-index:0;display:none}
+.hero-fallback img{width:100%;height:100%;object-fit:cover;opacity:.6}
+.hero.is-3d-off .hero-fallback{display:block}
+.hero-veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(9,8,12,.72) 0%,rgba(9,8,12,.1) 26%,rgba(9,8,12,.12) 52%,rgba(9,8,12,.94) 96%),
+    radial-gradient(70% 55% at 12% 78%,rgba(9,8,12,.86),transparent 70%);
+}
+.hero-copy{position:relative;z-index:3;max-width:660px;pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.hero-copy .btn,.hero-copy a{pointer-events:auto}
+/* Inside the building the marketing copy steps aside for the 3D interior */
+.hero.is-inside .hero-copy{opacity:0;transform:translateY(-14px);pointer-events:none}
+.hero.is-inside .hero-veil{
+  background:linear-gradient(180deg,rgba(9,8,12,.62) 0%,rgba(9,8,12,.05) 26%,rgba(9,8,12,.08) 62%,rgba(9,8,12,.82) 100%);
+}
+.hotspots.is-hidden .hotspot{pointer-events:none}
+.hero-title{
+  font-family:var(--font-display);font-size:clamp(2.6rem,6.2vw,5.2rem);
+  font-weight:300;line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;
+}
+html[dir="rtl"] .hero-title{font-family:var(--font-fa);font-size:clamp(2rem,5vw,3.9rem);line-height:1.35;letter-spacing:0}
+.hero-title em{
+  font-style:italic;color:var(--gold);
+  background:linear-gradient(100deg,var(--gold-soft),var(--gold) 55%,#f4e4b0);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+html[dir="rtl"] .hero-title em{font-style:normal}
+.hero-sub{color:var(--muted);max-width:46ch;font-size:clamp(.94rem,1.1vw,1.04rem);margin-bottom:30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-hint{
+  margin-top:22px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(248,246,241,.42);display:flex;align-items:center;gap:10px;
+}
+html[dir="rtl"] .hero-hint{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.8rem}
+.hero-hint::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.7}
+
+/* Hotspots */
+.hotspots{position:absolute;inset:0;z-index:4;pointer-events:none;transition:opacity .5s var(--ease)}
+.hotspots.is-hidden{opacity:0}
+.hotspot{
+  position:absolute;top:0;left:0;display:flex;align-items:center;gap:9px;
+  padding:7px 14px 7px 8px;border-radius:999px;pointer-events:auto;
+  background:rgba(9,8,12,.55);border:1px solid rgba(212,175,55,.42);
+  backdrop-filter:blur(10px);color:var(--white);
+  transform:translate(-50%,-50%);
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+  transition:background .3s,border-color .3s,box-shadow .3s;
+  will-change:transform,opacity;
+}
+html[dir="rtl"] .hotspot{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.8rem}
+.hotspot:hover{background:rgba(212,175,55,.16);border-color:var(--gold);box-shadow:0 0 30px -6px rgba(212,175,55,.7)}
+.hotspot-ring{
+  width:12px;height:12px;border-radius:50%;background:var(--gold);position:relative;flex:0 0 auto;
+  box-shadow:0 0 12px rgba(212,175,55,.9);
+}
+.hotspot-ring::after{
+  content:"";position:absolute;inset:-7px;border-radius:50%;
+  border:1px solid rgba(212,175,55,.75);animation:hotspotPulse 2.4s var(--ease) infinite;
+}
+@keyframes hotspotPulse{0%{transform:scale(.6);opacity:.9}70%{transform:scale(1.7);opacity:0}100%{opacity:0}}
+.hotspot.is-behind{opacity:0;pointer-events:none}
+
+/* Scene veil + loader */
+.scene-veil{
+  position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 45%,#1a1408,#09080c 70%);
+  transition:opacity .3s linear;
+}
+.scene-veil.is-on{opacity:1}
+.scene-loader{
+  position:absolute;inset-inline:0;bottom:16px;z-index:7;display:flex;align-items:center;
+  justify-content:center;gap:10px;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(212,175,55,.8);transition:opacity .6s;
+}
+.scene-loader.is-done{opacity:0;pointer-events:none}
+.scene-loader i{width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:loaderSlide 1.4s linear infinite}
+@keyframes loaderSlide{0%{opacity:.2;transform:scaleX(.4)}50%{opacity:1;transform:scaleX(1)}100%{opacity:.2;transform:scaleX(.4)}}
+
+/* ---------- 5. Interior HUD ---------- */
+.hud{
+  position:absolute;inset:0;z-index:8;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:104px var(--pad-x) 84px;
+  opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease);
+}
+.hud.is-active{opacity:1;transform:none}
+.hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.hud-room-card{
+  pointer-events:auto;padding:16px 20px;border-radius:var(--radius-sm);max-width:340px;
+  background:rgba(9,8,12,.55);border:1px solid var(--stroke);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.hud-room-card h3{font-family:var(--font-display);font-size:1.35rem;margin-bottom:6px}
+html[dir="rtl"] .hud-room-card h3{font-family:var(--font-fa);font-size:1.15rem}
+.hud-meta{font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.hud-meta span{display:block}
+.hud-meta b{color:var(--gold-soft);font-weight:500}
+.hud-exit{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:9px;
+  padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.24);
+  background:rgba(9,8,12,.55);backdrop-filter:blur(14px);
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--white);
+  transition:border-color .3s,color .3s,background .3s;
+}
+html[dir="rtl"] .hud-exit{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.84rem}
+.hud-exit:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(212,175,55,.12)}
+.hud-bottom{display:flex;justify-content:center}
+.hud-rooms{
+  pointer-events:auto;display:flex;gap:6px;padding:7px;border-radius:999px;
+  background:rgba(9,8,12,.6);border:1px solid var(--stroke-soft);
+  backdrop-filter:blur(16px);flex-wrap:wrap;justify-content:center;max-width:100%;
+}
+.hud-room{
+  padding:9px 16px;border-radius:999px;border:1px solid transparent;background:none;
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  transition:color .3s,background .3s,border-color .3s;white-space:nowrap;
+}
+html[dir="rtl"] .hud-room{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.82rem}
+.hud-room:hover{color:var(--white)}
+.hud-room.is-active{background:rgba(212,175,55,.16);border-color:rgba(212,175,55,.5);color:var(--gold-soft)}
+.hud-hint{
+  pointer-events:none;text-align:center;font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(248,246,241,.45);margin-top:10px;
+}
+html[dir="rtl"] .hud-hint{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.76rem}
+
+/* ---------- 6. Search band ---------- */
+.search-band{position:relative;z-index:20;margin-top:-56px;padding:0 var(--pad-x)}
+.search-panel{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;
+  gap:0;align-items:stretch;border-radius:var(--radius);overflow:hidden;
+  background:rgba(18,16,25,.72);border:1px solid var(--stroke);
+  backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.95);
+}
+.search-field{
+  padding:16px 22px;border-inline-end:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;gap:5px;position:relative;min-width:0;
+}
+.search-field:last-of-type{border-inline-end:none}
+.search-field label{
+  font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500;
+}
+html[dir="rtl"] .search-field label{letter-spacing:.06em}
+.search-field select{
+  appearance:none;background:transparent;border:none;color:var(--white);
+  font-family:inherit;font-size:.9rem;font-weight:400;padding:0 22px 0 0;
+  width:100%;cursor:pointer;
+}
+html[dir="rtl"] .search-field select{padding:0 0 0 22px}
+.search-field select:focus{outline:none}
+.search-field select option{background:#141220;color:var(--white)}
+.search-field::after{
+  content:"";position:absolute;inset-inline-end:20px;bottom:22px;width:7px;height:7px;
+  border-inline-end:1.4px solid var(--gold);border-bottom:1.4px solid var(--gold);
+  transform:rotate(45deg);pointer-events:none;opacity:.85;
+}
+.search-submit{
+  margin:12px;padding:0 clamp(20px,2.4vw,34px);border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold) 48%,var(--gold-deep));
+  color:#17130a;border:none;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;transition:filter .3s,transform .3s;
+}
+html[dir="rtl"] .search-submit{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.86rem}
+.search-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.search-meta{
+  grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:10px 22px;border-top:1px solid rgba(255,255,255,.06);
+  font-size:.72rem;color:var(--muted);letter-spacing:.06em;
+}
+.search-meta button{background:none;border:none;color:var(--gold);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+html[dir="rtl"] .search-meta button{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.82rem}
+
+/* ---------- 7. Listings ---------- */
+.section{padding:clamp(70px,9vw,130px) var(--pad-x)}
+.section-head{max-width:760px;margin-bottom:clamp(34px,4vw,56px)}
+.section-head h2{font-family:var(--font-display);font-size:clamp(2rem,3.6vw,3.2rem);font-weight:300;line-height:1.06}
+html[dir="rtl"] .section-head h2{font-family:var(--font-fa);font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.4}
+.section-head p.lede{color:var(--muted);margin-top:16px;max-width:56ch}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:clamp(18px,2vw,30px)}
+.card{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid var(--stroke-soft);display:flex;flex-direction:column;
+  transition:transform .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease);
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.42);box-shadow:0 40px 80px -40px rgba(0,0,0,.95)}
+.card-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#12101a}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .6s}
+.card:hover .card-media img{transform:scale(1.07)}
+.card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(9,8,12,.82))}
+.card-badges{position:absolute;top:14px;inset-inline-start:14px;z-index:2;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.badge{
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;
+  font-weight:600;backdrop-filter:blur(8px);
+}
+html[dir="rtl"] .badge{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.68rem;font-weight:500}
+.badge-gold{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#17130a}
+.badge-glass{background:rgba(9,8,12,.62);border:1px solid rgba(255,255,255,.24);color:var(--white)}
+.card-tour{
+  position:absolute;inset-inline-end:14px;top:14px;z-index:2;
+  display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
+  background:rgba(9,8,12,.6);border:1px solid rgba(212,175,55,.5);color:var(--gold-soft);
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px);
+  transition:background .3s,color .3s;
+}
+html[dir="rtl"] .card-tour{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.7rem}
+.card-tour:hover{background:rgba(212,175,55,.9);color:#17130a}
+.card-tour i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card-loc{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px}
+html[dir="rtl"] .card-loc{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.76rem}
+.card-title{font-family:var(--font-display);font-size:1.42rem;font-weight:400;line-height:1.15}
+html[dir="rtl"] .card-title{font-family:var(--font-fa);font-size:1.16rem;line-height:1.5}
+.card-price{font-family:var(--font-display);font-size:1.5rem;color:var(--white);display:flex;align-items:baseline;gap:8px}
+.card-price small{font-family:var(--font-ui);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+html[dir="rtl"] .card-price small{font-family:var(--font-fa);letter-spacing:0;text-transform:none}
+.card-specs{display:flex;flex-wrap:wrap;gap:14px;font-size:.76rem;color:var(--muted);border-top:1px solid rgba(255,255,255,.07);padding-top:14px;margin-top:auto}
+.card-specs span{display:inline-flex;align-items:center;gap:6px}
+.card-specs b{color:var(--white);font-weight:500}
+.card-actions{display:flex;gap:10px;margin-top:6px}
+.card-actions .btn{flex:1;padding:12px 16px;font-size:.68rem}
+.card-actions .btn-outline{border:1px solid rgba(255,255,255,.2);color:var(--white);background:none}
+.card-actions .btn-outline:hover{border-color:var(--gold);color:var(--gold-soft)}
+
+.empty-state{
+  text-align:center;padding:70px 24px;border:1px dashed rgba(212,175,55,.32);border-radius:var(--radius);
+  color:var(--muted);grid-column:1/-1;
+}
+.empty-state strong{display:block;color:var(--white);font-family:var(--font-display);font-size:1.6rem;margin-bottom:10px;font-weight:400}
+html[dir="rtl"] .empty-state strong{font-family:var(--font-fa);font-size:1.2rem}
+
+/* ---------- 8. Contact ---------- */
+.contact{position:relative;border-top:1px solid rgba(212,175,55,.16);background:linear-gradient(180deg,#0a0910,#09080c)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.contact-copy h2{font-family:var(--font-display);font-size:clamp(2rem,3.6vw,3rem);font-weight:300;line-height:1.08;margin-bottom:18px}
+html[dir="rtl"] .contact-copy h2{font-family:var(--font-fa);font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.45}
+.contact-copy p{color:var(--muted);max-width:44ch}
+.contact-list{list-style:none;padding:0;margin:32px 0 0;display:flex;flex-direction:column;gap:18px}
+.contact-list li{display:flex;gap:14px;align-items:flex-start}
+.contact-ico{
+  width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--stroke);color:var(--gold);background:rgba(212,175,55,.07);
+}
+.contact-list b{display:block;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:2px}
+html[dir="rtl"] .contact-list b{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.76rem}
+.contact-list a,.contact-list span{font-size:.94rem;color:var(--white)}
+.contact-list a:hover{color:var(--gold-soft)}
+.contact-list small{display:block;color:var(--muted-2);font-size:.8rem;margin-top:2px}
+
+/* ---------- 9. Forms ---------- */
+.form-card{border-radius:var(--radius);padding:clamp(24px,3vw,40px);border:1px solid var(--stroke-soft);background:rgba(255,255,255,.04);backdrop-filter:blur(20px)}
+.form-card h3{font-family:var(--font-display);font-size:1.7rem;font-weight:400;margin-bottom:6px}
+html[dir="rtl"] .form-card h3{font-family:var(--font-fa);font-size:1.3rem}
+.form-card > p{color:var(--muted);font-size:.86rem;margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;min-width:0}
+.field label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+html[dir="rtl"] .field label{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.78rem}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px 15px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);
+  color:var(--white);font-family:inherit;font-size:.9rem;font-weight:300;
+  transition:border-color .3s,background .3s,box-shadow .3s;
+}
+.field textarea{resize:vertical;min-height:96px}
+.field select{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+html[dir="rtl"] .field select{background-position:18px 20px,23px 20px}
+.field input::placeholder,.field textarea::placeholder{color:rgba(248,246,241,.32)}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:rgba(212,175,55,.7);background:rgba(255,255,255,.07);
+  box-shadow:0 0 0 3px rgba(212,175,55,.13);
+}
+.field select option{background:#141220}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:rgba(224,102,102,.8)}
+.form-note{font-size:.72rem;color:var(--muted-2);margin-top:10px;line-height:1.6}
+.form-status{
+  margin-top:14px;padding:14px 16px;border-radius:var(--radius-sm);font-size:.86rem;
+  display:none;align-items:flex-start;gap:10px;line-height:1.55;
+}
+.form-status.is-visible{display:flex}
+.form-status.is-ok{background:rgba(72,187,120,.12);border:1px solid rgba(72,187,120,.45);color:#b7f0cd}
+.form-status.is-err{background:rgba(224,102,102,.1);border:1px solid rgba(224,102,102,.42);color:#ffc9c9}
+.form-status b{font-weight:600}
+.btn-submit{width:100%;margin-top:6px}
+
+/* ---------- 10. Modal ---------- */
+.modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:clamp(0px,2vw,32px)}
+.modal[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(4,3,7,.86);backdrop-filter:blur(10px)}
+.modal-panel{
+  position:relative;width:min(1180px,100%);max-height:94svh;overflow:hidden;
+  display:grid;grid-template-columns:1.05fr 1fr;border-radius:var(--radius);
+  border:1px solid rgba(212,175,55,.28);background:#0c0b12;
+  animation:modalIn .5s var(--ease);
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.modal-close{
+  position:absolute;inset-inline-end:14px;top:14px;z-index:5;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.24);background:rgba(9,8,12,.72);backdrop-filter:blur(10px);
+  display:grid;place-items:center;font-size:1.1rem;line-height:1;transition:border-color .3s,color .3s,transform .3s;
+}
+.modal-close:hover{border-color:var(--gold);color:var(--gold);transform:rotate(90deg)}
+.modal-media{position:relative;background:#08070c;min-height:320px;display:flex;flex-direction:column}
+.media-stage{position:relative;flex:1;overflow:hidden;min-height:280px}
+.media-stage img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.media-stage.is-hidden{display:none}
+.plan-stage,.tour-stage{display:none;flex:1;padding:26px;overflow:auto;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center}
+.plan-stage.is-visible,.tour-stage.is-visible{display:flex}
+.plan-stage svg{width:100%;height:auto;max-height:340px}
+.tour-stage p{color:var(--muted);font-size:.86rem;max-width:34ch}
+.media-tabs{display:flex;gap:6px;padding:12px 14px;background:rgba(9,8,12,.7);border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.media-tab{
+  flex:1;padding:10px 12px;border-radius:10px;border:1px solid transparent;background:rgba(255,255,255,.04);
+  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:.3s;
+}
+html[dir="rtl"] .media-tab{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.78rem}
+.media-tab.is-active{background:rgba(212,175,55,.16);border-color:rgba(212,175,55,.5);color:var(--gold-soft)}
+.thumbs{display:flex;gap:8px;padding:0 14px 12px;background:rgba(9,8,12,.7);overflow-x:auto}
+.thumbs button{width:74px;height:52px;flex:0 0 auto;border-radius:8px;overflow:hidden;border:1px solid transparent;padding:0;background:none;opacity:.6;transition:opacity .3s,border-color .3s}
+.thumbs button.is-active{opacity:1;border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:clamp(22px,3vw,36px);overflow-y:auto;max-height:94svh}
+.modal-body h2{font-family:var(--font-display);font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:300;line-height:1.1;margin-bottom:8px}
+html[dir="rtl"] .modal-body h2{font-family:var(--font-fa);font-size:1.4rem;line-height:1.45}
+.modal-loc{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+html[dir="rtl"] .modal-loc{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.8rem}
+.modal-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.modal-price{font-family:var(--font-display);font-size:1.9rem;margin-bottom:14px}
+.modal-price small{font-family:var(--font-ui);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-inline-start:8px}
+html[dir="rtl"] .modal-price small{font-family:var(--font-fa);letter-spacing:0;text-transform:none}
+.modal-desc{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.spec-list{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spec-list li{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:8px}
+.spec-list b{color:var(--white);font-weight:400;text-align:end}
+
+/* Calculator */
+.calc{border:1px solid var(--stroke);border-radius:var(--radius-sm);padding:18px;background:rgba(212,175,55,.045);margin-bottom:22px}
+.calc h3{font-family:var(--font-display);font-size:1.2rem;font-weight:400;margin-bottom:4px;color:var(--gold-soft)}
+html[dir="rtl"] .calc h3{font-family:var(--font-fa);font-size:1rem}
+.calc p.calc-sub{font-size:.74rem;color:var(--muted-2);margin-bottom:14px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-field{display:flex;flex-direction:column;gap:5px}
+.calc-field label{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+html[dir="rtl"] .calc-field label{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.72rem}
+.calc-field input{
+  width:100%;padding:9px 11px;border-radius:9px;background:rgba(9,8,12,.5);
+  border:1px solid rgba(255,255,255,.12);color:var(--white);font-family:inherit;font-size:.84rem;
+}
+.calc-field input:focus{outline:none;border-color:rgba(212,175,55,.65)}
+.calc-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.calc-result{background:rgba(9,8,12,.55);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px}
+.calc-result span{display:block;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+html[dir="rtl"] .calc-result span{letter-spacing:0;text-transform:none;font-family:var(--font-fa);font-size:.72rem}
+.calc-result strong{display:block;font-family:var(--font-display);font-size:1.12rem;color:var(--white);font-weight:400}
+.calc-citizen{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.78rem;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.calc-citizen.is-yes{background:rgba(72,187,120,.12);border:1px solid rgba(72,187,120,.4);color:#bdf3d3}
+.calc-citizen.is-no{background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.35);color:var(--gold-soft)}
+
+/* ---------- 11. Footer ---------- */
+.site-footer{border-top:1px solid rgba(212,175,55,.16);padding:44px var(--pad-x) 34px;background:#08070b}
+.footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}
+.footer-links a:hover{color:var(--gold-soft)}
+.footer-bottom{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.72rem;color:var(--muted-2)}
+/* Developer credit line */
+.footer-dev{margin-top:18px;display:flex;justify-content:center;text-align:center}
+.footer-credit{font-size:.74rem;letter-spacing:.02em;color:var(--muted-2)}
+html[dir="rtl"] .footer-credit{font-family:var(--font-fa);font-size:.8rem}
+.footer-credit a{color:var(--gold-soft);border-bottom:1px solid rgba(212,175,55,.34);padding-bottom:1px;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.footer-credit a:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ---------- 12. Responsive ---------- */
+@media (max-width:1080px){
+  .nav{display:none}
+  .nav-burger{display:block}
+  .header-cta{display:none}
+  .search-panel{grid-template-columns:1fr 1fr}
+  .search-field:nth-of-type(2){border-inline-end:none}
+  .search-submit{grid-column:1/-1;margin:0 12px 12px;padding:14px}
+  .modal-panel{grid-template-columns:1fr;max-height:96svh;overflow-y:auto}
+  .modal-media{min-height:280px;position:sticky;top:0;z-index:2}
+  .modal-body{max-height:none}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .hero{padding-top:104px;padding-bottom:34px;min-height:100svh}
+  .hero-copy{max-width:none}
+  .hero-actions{gap:10px}
+  .hero-actions .btn{flex:1 1 auto;padding:13px 18px;font-size:.74rem}
+  .hero-hint{font-size:.64rem}
+  .search-band{margin-top:-26px}
+  .search-panel{grid-template-columns:1fr;border-radius:16px}
+  .search-field{border-inline-end:none;border-bottom:1px solid rgba(255,255,255,.07)}
+  .search-field::after{bottom:18px}
+  .grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hud{padding:88px 16px 46px}
+  .hud-top{flex-direction:column-reverse;align-items:stretch;gap:10px}
+  .hud-room-card{max-width:none;padding:12px 14px}
+  .hud-exit{align-self:flex-start}
+  .hud-room{padding:8px 12px;font-size:.66rem}
+  .hud-hint{display:none}
+  /* On phones the hotspots collide with the hero copy — the CTA and tapping the
+     building itself both open the walkthrough, so the pins step aside. */
+  .hotspots{display:none}
+  .spec-list{grid-template-columns:1fr}
+  .calc-grid,.calc-results{grid-template-columns:1fr}
+  .modal{padding:0}
+  .modal-panel{border-radius:0;height:100svh;max-height:100svh}
+  .modal-body{padding:22px 18px 40px}
+  .footer-top{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:400px){
+  .brand-tag{display:none}
+}
+
+/* ---------- 13. RTL refinements ---------- */
+html[dir="rtl"] .hero-veil{
+  background:
+    linear-gradient(180deg,rgba(9,8,12,.72) 0%,rgba(9,8,12,.1) 26%,rgba(9,8,12,.12) 52%,rgba(9,8,12,.94) 96%),
+    radial-gradient(70% 55% at 88% 78%,rgba(9,8,12,.86),transparent 70%);
+}
+html[dir="rtl"] .card-loc,html[dir="rtl"] .modal-loc{flex-direction:row-reverse;justify-content:flex-start}
+html[dir="rtl"] .search-field::after{transform:rotate(45deg)}
+html[dir="rtl"] .contact-list li{flex-direction:row}
+</style>
+</head>
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-header" id="site-header">
+  <a class="brand" href="#home" aria-label="Mi Real Estate">
+    <span class="brand-mark" aria-hidden="true">Mi</span>
+    <span class="brand-text">
+      <span class="brand-name" data-i18n="brand.name">Mi Real Estate</span>
+      <span class="brand-tag" data-i18n="brand.tagline">Real Estate Turkey</span>
+    </span>
+  </a>
+
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#home" data-i18n="nav.home">Home</a>
+    <a href="#listings" data-i18n="nav.listings">Properties</a>
+    <a href="#experience" data-i18n="nav.tour">3D Tour</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language / تغییر زبان">
+      <span class="lang-opt is-active" data-lang-opt="en">EN</span>
+      <span class="lang-sep">/</span>
+      <span class="lang-opt" data-lang-opt="fa">فا</span>
+    </button>
+    <a class="btn btn-gold header-cta" href="#contact" data-i18n="nav.cta">Book a viewing</a>
+    <button class="nav-burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#home" data-i18n="nav.home">Home</a>
+  <a href="#listings" data-i18n="nav.listings">Properties</a>
+  <a href="#experience" data-i18n="nav.tour">3D Tour</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
+</div>
+
+<main>
+  <!-- ======================= HERO / 3D ======================= -->
+  <section class="hero" id="home">
+    <canvas id="villa-canvas" role="img" aria-label="Interactive 3D luxury villa"></canvas>
+    <div class="hero-fallback" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1800&q=80" alt="">
+    </div>
+    <div class="hero-veil"></div>
+
+    <div class="hotspots" id="hotspots">
+      <button class="hotspot" type="button" data-enter="living" style="opacity:0">
+        <span class="hotspot-ring"></span><span data-i18n="hotspot.living">Panoramic Living Room</span>
+      </button>
+      <button class="hotspot" type="button" data-enter="entrance" style="opacity:0">
+        <span class="hotspot-ring"></span><span data-i18n="hotspot.entrance">Main Entrance</span>
+      </button>
+      <button class="hotspot" type="button" data-enter="terrace" style="opacity:0">
+        <span class="hotspot-ring"></span><span data-i18n="hotspot.terrace">Sea-View Terrace</span>
+      </button>
+    </div>
+
+    <div class="hero-copy" id="experience">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Luxury real estate · Turkey</p>
+      <h1 class="hero-title">
+        <span data-i18n="hero.title1">Own the</span><br>
+        <em data-i18n="hero.title2">Turkish Riviera</em>
+      </h1>
+      <p class="hero-sub" data-i18n="hero.sub">Bosphorus villas, Aegean estates and sea-view penthouses — curated for investors and families relocating to Turkey.</p>
+      <div class="hero-actions">
+        <button class="btn btn-gold" id="enter-villa" type="button" data-i18n="hero.enter">Enter the villa in 3D</button>
+        <a class="btn btn-ghost" href="#listings" data-i18n="hero.browse">Browse residences</a>
+      </div>
+      <p class="hero-hint" data-i18n="hero.hint">Drag to look around · click a glowing hotspot to step inside</p>
+    </div>
+
+    <!-- Interior HUD -->
+    <div class="hud" id="hud" aria-hidden="true">
+      <div class="hud-top">
+        <div class="hud-room-card">
+          <h3 id="hud-room-name">Panoramic Living Room</h3>
+          <div class="hud-meta">
+            <span><b data-i18n="hud.dims">Dimensions</b> <span id="hud-room-dims">9.5 × 6.2 m</span></span>
+            <span><b data-i18n="hud.materials">Materials</b> <span id="hud-room-materials">Travertine, oak, brass</span></span>
+          </div>
+        </div>
+        <button class="hud-exit" id="exit-villa" type="button">
+          <span aria-hidden="true">←</span><span data-i18n="hud.exit">Exit to exterior</span>
+        </button>
+      </div>
+      <div class="hud-bottom">
+        <div>
+          <div class="hud-rooms" id="hud-rooms"></div>
+          <p class="hud-hint" data-i18n="hud.hint">Drag to look around 360° · scroll to continue</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-veil" id="scene-veil"></div>
+    <div class="scene-loader" id="scene-loader"><i></i><span data-i18n="hero.loading">Building 3D villa</span></div>
+  </section>
+
+  <!-- ======================= SEARCH ======================= -->
+  <section class="search-band" id="search" aria-label="Property search">
+    <form class="search-panel" id="search-form">
+      <div class="search-field">
+        <label for="f-transaction" data-i18n="search.transaction">Transaction</label>
+        <select id="f-transaction"></select>
+      </div>
+      <div class="search-field">
+        <label for="f-city" data-i18n="search.city">City</label>
+        <select id="f-city"></select>
+      </div>
+      <div class="search-field">
+        <label for="f-type" data-i18n="search.type">Property type</label>
+        <select id="f-type"></select>
+      </div>
+      <div class="search-field">
+        <label for="f-price" data-i18n="search.price">Price range</label>
+        <select id="f-price"></select>
+      </div>
+      <button class="search-submit" type="submit" data-i18n="search.cta">Search</button>
+      <div class="search-meta">
+        <span id="search-summary">6 residences</span>
+        <button type="button" id="reset-filters" data-i18n="search.reset">Reset filters</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ======================= LISTINGS ======================= -->
+  <section class="section listings" id="listings">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="listings.eyebrow">The portfolio</p>
+      <h2 data-i18n="listings.title">Signature Turkish residences</h2>
+      <p class="lede" data-i18n="listings.lede">Six hand-selected addresses across Istanbul, Antalya, Bodrum and Izmir — each one verified, titled and ready for foreign ownership.</p>
+    </div>
+    <div class="grid" id="property-grid"></div>
+  </section>
+
+  <!-- ======================= CONTACT ======================= -->
+  <section class="section contact" id="contact">
+    <div class="contact-grid">
+      <div class="contact-copy reveal">
+        <p class="eyebrow" data-i18n="contact.eyebrow">Speak with an advisor</p>
+        <h2 data-i18n="contact.title">Let's find your address in Turkey</h2>
+        <p data-i18n="contact.sub">Tell us what you are looking for. We answer within one business day with a shortlist, title checks and a private viewing plan.</p>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-ico" aria-hidden="true">✉</span>
+            <span>
+              <b data-i18n="contact.emailLabel">Email</b>
+              <a href="mailto:miladsultani852@gmail.com">miladsultani852@gmail.com</a>
+              <small data-i18n="contact.emailNote">Replies in English, Persian and Turkish</small>
+            </span>
+          </li>
+          <li>
+            <span class="contact-ico" aria-hidden="true">⌖</span>
+            <span>
+              <b data-i18n="contact.officesLabel">Offices</b>
+              <span data-i18n="contact.offices">Maslak, Istanbul &amp; Lara, Antalya, Turkey</span>
+              <small data-i18n="contact.officesNote">Viewings by appointment, seven days a week</small>
+            </span>
+          </li>
+          <li>
+            <span class="contact-ico" aria-hidden="true">☎</span>
+            <span>
+              <b data-i18n="contact.hoursLabel">Advisory</b>
+              <span data-i18n="contact.hours">Turkish citizenship, residency &amp; mortgage guidance</span>
+              <small data-i18n="contact.hoursNote">Included with every purchase</small>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <form class="form-card reveal" id="contact-form" novalidate>
+        <h3 data-i18n="form.title">Book a private viewing</h3>
+        <p data-i18n="form.sub">In person in Turkey, or a live video walkthrough from anywhere.</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="c-name" data-i18n="form.name">Full name</label>
+            <input id="c-name" name="full_name" type="text" autocomplete="name" required data-i18n-ph="form.namePh" placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="c-email" data-i18n="form.email">Email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" required data-i18n-ph="form.emailPh" placeholder="you@email.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="c-phone" data-i18n="form.phone">Phone / WhatsApp</label>
+            <input id="c-phone" name="phone_whatsapp" type="tel" autocomplete="tel" required data-i18n-ph="form.phonePh" placeholder="+90 5xx xxx xx xx">
+          </div>
+          <div class="field">
+            <label for="c-visit" data-i18n="form.visitType">Visit type</label>
+            <select id="c-visit" name="visit_type" required>
+              <option value="in_person" data-i18n="form.inPerson">In person</option>
+              <option value="video" data-i18n="form.video">Live video tour</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="c-interest" data-i18n="form.interest">Property of interest</label>
+            <select id="c-interest" name="property_interest"></select>
+          </div>
+          <div class="field">
+            <label for="c-date" data-i18n="form.date">Preferred date</label>
+            <input id="c-date" name="visit_date" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-message" data-i18n="form.message">Message</label>
+          <textarea id="c-message" name="message" rows="3" data-i18n-ph="form.messagePh" placeholder="Budget, timing, questions about citizenship…"></textarea>
+        </div>
+        <button class="btn btn-gold btn-submit" type="submit" data-i18n="form.submit">Request a viewing</button>
+        <p class="form-note" data-i18n="form.note">We reply within one business day. Your details stay private.</p>
+        <div class="form-status" id="contact-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">Mi</span>
+      <span class="brand-text">
+        <span class="brand-name">Mi Real Estate</span>
+        <span class="brand-tag" data-i18n="brand.tagline">Real Estate Turkey</span>
+      </span>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#listings" data-i18n="nav.listings">Properties</a>
+      <a href="#experience" data-i18n="nav.tour">3D Tour</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="mailto:miladsultani852@gmail.com">miladsultani852@gmail.com</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.address">Mi Real Estate — Maslak, Istanbul &amp; Lara, Antalya, Turkey</span>
+    <span data-i18n="footer.rights">© 2026 Mi Real Estate. All rights reserved.</span>
+  </div>
+  <div class="footer-dev">
+    <p class="footer-credit">
+      <span data-i18n="footer.creditPrefix">Designed &amp; Developed by</span>
+      <a href="https://miladsultani-cv.rf.gd" target="_blank" rel="noopener noreferrer" data-i18n="footer.creditName">Milad Sultani</a>
+    </p>
+  </div>
+</footer>
+
+<!-- ======================= PROPERTY MODAL ======================= -->
+<div class="modal" id="property-modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="modal-close" type="button" data-close="1" aria-label="Close">✕</button>
+
+    <div class="modal-media">
+      <div class="media-stage" id="m-stage"><img id="m-main" src="" alt=""></div>
+      <div class="plan-stage" id="m-plan-stage"><svg id="m-plan" viewBox="0 0 480 320" role="img" aria-label="Floor plan"></svg></div>
+      <div class="tour-stage" id="m-tour-stage">
+        <p data-i18n="modal.tourText">Step inside the villa's 3D walkthrough — the same interactive experience as the hero, ready for drag-to-look.</p>
+        <button class="btn btn-gold" id="m-tour-btn" type="button" data-i18n="modal.tourBtn">Launch 360° tour</button>
+      </div>
+      <div class="thumbs" id="m-thumbs"></div>
+      <div class="media-tabs">
+        <button class="media-tab is-active" type="button" data-tab="gallery" data-i18n="modal.gallery">Gallery</button>
+        <button class="media-tab" type="button" data-tab="plan" data-i18n="modal.plan">Floor plan</button>
+        <button class="media-tab" type="button" data-tab="tour" data-i18n="modal.tour">360° tour</button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <h2 id="m-title">Property</h2>
+      <p class="modal-loc" id="m-loc">Istanbul</p>
+      <div class="modal-badges" id="m-badges"></div>
+      <p class="modal-price" id="m-price">$0<small data-i18n="modal.priceNote">Guide price</small></p>
+      <p class="modal-desc" id="m-desc"></p>
+      <ul class="spec-list" id="m-specs"></ul>
+
+      <div class="calc">
+        <h3 data-i18n="calc.title">Citizenship &amp; installment calculator</h3>
+        <p class="calc-sub" data-i18n="calc.sub">Estimate a payment plan and check Turkish citizenship eligibility ($400,000+).</p>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="k-price" data-i18n="calc.price">Property price (USD)</label>
+            <input id="k-price" type="number" min="0" step="1000" value="0">
+          </div>
+          <div class="calc-field">
+            <label for="k-down" data-i18n="calc.down">Down payment (%)</label>
+            <input id="k-down" type="number" min="10" max="90" step="5" value="35">
+          </div>
+          <div class="calc-field">
+            <label for="k-months" data-i18n="calc.months">Term (months)</label>
+            <input id="k-months" type="number" min="6" max="120" step="6" value="48">
+          </div>
+          <div class="calc-field">
+            <label for="k-rate" data-i18n="calc.rate">Annual rate (%)</label>
+            <input id="k-rate" type="number" min="0" max="40" step="0.25" value="9.5">
+          </div>
+        </div>
+        <div class="calc-results">
+          <div class="calc-result"><span data-i18n="calc.monthly">Monthly payment</span><strong id="k-monthly">$0</strong></div>
+          <div class="calc-result"><span data-i18n="calc.total">Total paid</span><strong id="k-total">$0</strong></div>
+        </div>
+        <div class="calc-citizen is-no" id="k-citizen"></div>
+      </div>
+
+      <form class="booking-form" id="booking-form" novalidate>
+        <h3 style="font-family:var(--font-display);font-size:1.24rem;font-weight:400;margin-bottom:6px" data-i18n="form.bookingTitle">Schedule an in-person or video tour</h3>
+        <p class="calc-sub" style="margin-bottom:14px" data-i18n="form.bookingSub">Choose a time that suits you — we confirm by email.</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="b-name" data-i18n="form.name">Full name</label>
+            <input id="b-name" name="full_name" type="text" autocomplete="name" required data-i18n-ph="form.namePh" placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="b-email" data-i18n="form.email">Email</label>
+            <input id="b-email" name="email" type="email" autocomplete="email" required data-i18n-ph="form.emailPh" placeholder="you@email.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="b-phone" data-i18n="form.phone">Phone / WhatsApp</label>
+            <input id="b-phone" name="phone_whatsapp" type="tel" autocomplete="tel" required data-i18n-ph="form.phonePh" placeholder="+90 5xx xxx xx xx">
+          </div>
+          <div class="field">
+            <label for="b-visit" data-i18n="form.visitType">Visit type</label>
+            <select id="b-visit" name="visit_type" required>
+              <option value="in_person" data-i18n="form.inPerson">In person</option>
+              <option value="video" data-i18n="form.video">Live video tour</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="b-date" data-i18n="form.date">Preferred date</label>
+            <input id="b-date" name="visit_date" type="date">
+          </div>
+          <div class="field">
+            <label for="b-interest" data-i18n="form.interest">Property of interest</label>
+            <select id="b-interest" name="property_interest"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-message" data-i18n="form.message">Message</label>
+          <textarea id="b-message" name="message" rows="2" data-i18n-ph="form.messagePh" placeholder="Anything we should know?"></textarea>
+        </div>
+        <button class="btn btn-gold btn-submit" type="submit" data-i18n="form.bookingSubmit">Request this viewing</button>
+        <div class="form-status" id="booking-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   SITE_DATA — the only block you need to edit for content.
+   Everything below (listings, translations, rooms, contact details, images)
+   lives here so the site can be backed up, uploaded to shared hosting
+   (htdocs / public_html) or dropped into a WordPress/Elementor page template.
+   ========================================================================== */
+const SITE_DATA = {
+
+  brand: {
+    name: { en: 'Mi Real Estate', fa: 'املاک Mi' },
+    tagline: { en: 'Real Estate Turkey', fa: 'املاک ترکیه' },
+    monogram: 'Mi'
+  },
+
+  /* All forms POST here (Formspree). Change this one value to re-point the site. */
+  formEndpoint: 'https://formspree.io/f/mqpbnjll',
+  email: 'miladsultani852@gmail.com',
+
+  /* Turkish citizenship by investment threshold (USD). */
+  citizenshipThreshold: 400000,
+
+  /* ------------------------------------------------------------------ */
+  /* 1. Translations — every visible string in both languages            */
+  /* ------------------------------------------------------------------ */
+  i18n: {
+    en: {
+      'brand.name': 'Mi Real Estate',
+      'brand.tagline': 'Real Estate Turkey',
+      'nav.home': 'Home',
+      'nav.listings': 'Properties',
+      'nav.tour': '3D Tour',
+      'nav.contact': 'Contact',
+      'nav.cta': 'Book a viewing',
+
+      'hero.eyebrow': 'Luxury real estate · Turkey',
+      'hero.title1': 'Own the',
+      'hero.title2': 'Turkish Riviera',
+      'hero.sub': 'Bosphorus villas, Aegean estates and sea-view penthouses — curated for investors and families relocating to Turkey.',
+      'hero.enter': 'Enter the villa in 3D',
+      'hero.browse': 'Browse residences',
+      'hero.hint': 'Drag to look around · click a glowing hotspot to step inside',
+      'hero.loading': 'Building 3D villa',
+
+      'hotspot.entrance': 'Main Entrance',
+      'hotspot.living': 'Panoramic Living Room',
+      'hotspot.terrace': 'Sea-View Terrace',
+
+      'hud.dims': 'Dimensions',
+      'hud.materials': 'Materials',
+      'hud.exit': 'Exit to exterior',
+      'hud.hint': 'Drag to look around 360° · scroll to continue',
+
+      'search.transaction': 'Transaction',
+      'search.city': 'City',
+      'search.type': 'Property type',
+      'search.price': 'Price range',
+      'search.cta': 'Search',
+      'search.reset': 'Reset filters',
+      'search.summary': '{n} residences match your search',
+      'search.summaryAll': '6 curated residences',
+
+      'listings.eyebrow': 'The portfolio',
+      'listings.title': 'Signature Turkish residences',
+      'listings.lede': 'Six hand-selected addresses across Istanbul, Antalya, Bodrum and Izmir — each one verified, titled and ready for foreign ownership.',
+      'listings.emptyTitle': 'No residence matches these filters',
+      'listings.emptyText': 'Try a wider price range or another city — or ask us for off-market listings.',
+
+      'card.view': 'View details',
+      'card.tour': '3D Virtual Tour',
+      'card.bed': 'Bed',
+      'card.bath': 'Bath',
+      'card.perMonth': '/ month',
+      'card.citizenship': 'Turkish Citizenship Eligible ($400K+)',
+      'card.forSale': 'For sale',
+      'card.forRent': 'For rent',
+
+      'badge.citizenship': 'Citizenship eligible',
+      'badge.tour': '3D virtual tour',
+
+      'modal.gallery': 'Gallery',
+      'modal.plan': 'Floor plan',
+      'modal.tour': '360° tour',
+      'modal.tourText': "Step inside the villa's 3D walkthrough — the same interactive experience as the hero, with drag-to-look and room switching.",
+      'modal.tourBtn': 'Launch 360° tour',
+      'modal.priceNote': 'guide price',
+      'modal.rentNote': 'per month',
+      'modal.specs': 'Property facts',
+
+      'spec.type': 'Type',
+      'spec.city': 'City',
+      'spec.district': 'District',
+      'spec.area': 'Living area',
+      'spec.beds': 'Bedrooms',
+      'spec.baths': 'Bathrooms',
+      'spec.ownership': 'Title',
+      'spec.delivery': 'Delivery',
+      'spec.citizenship': 'Citizenship',
+      'spec.yes': 'Eligible',
+      'spec.no': 'Below threshold',
+
+      'calc.title': 'Citizenship & installment calculator',
+      'calc.sub': 'Estimate a payment plan and check Turkish citizenship eligibility ($400,000+).',
+      'calc.price': 'Property price (USD)',
+      'calc.down': 'Down payment (%)',
+      'calc.months': 'Term (months)',
+      'calc.rate': 'Annual rate (%)',
+      'calc.monthly': 'Monthly payment',
+      'calc.total': 'Total paid',
+      'calc.citizenYes': 'Eligible for Turkish citizenship — this purchase meets the $400,000 investment threshold.',
+      'calc.citizenNo': 'Not yet at the $400,000 threshold. Add {gap} of property value to qualify for citizenship.',
+
+      'form.title': 'Book a private viewing',
+      'form.sub': 'In person in Turkey, or a live video walkthrough from anywhere.',
+      'form.bookingTitle': 'Schedule an in-person or video tour',
+      'form.bookingSub': 'Choose a time that suits you — we confirm by email.',
+      'form.name': 'Full name',
+      'form.namePh': 'Your full name',
+      'form.email': 'Email',
+      'form.emailPh': 'you@email.com',
+      'form.phone': 'Phone / WhatsApp',
+      'form.phonePh': '+90 5xx xxx xx xx',
+      'form.visitType': 'Visit type',
+      'form.inPerson': 'In person',
+      'form.video': 'Live video tour',
+      'form.interest': 'Property of interest',
+      'form.date': 'Preferred date',
+      'form.message': 'Message',
+      'form.messagePh': 'Budget, timing, questions about citizenship…',
+      'form.submit': 'Request a viewing',
+      'form.bookingSubmit': 'Request this viewing',
+      'form.note': 'We reply within one business day. Your details stay private.',
+      'form.anyProperty': 'General enquiry',
+      'form.required': 'Please complete the highlighted fields.',
+      'form.invalidEmail': 'Please enter a valid email address.',
+      'form.sending': 'Sending…',
+      'form.success': 'Thank you — your request has been sent. An advisor will reply within one business day.',
+      'form.error': 'Something went wrong. Please try again, or email miladsultani852@gmail.com.',
+
+      'contact.eyebrow': 'Speak with an advisor',
+      'contact.title': "Let's find your address in Turkey",
+      'contact.sub': 'Tell us what you are looking for. We answer within one business day with a shortlist, title checks and a private viewing plan.',
+      'contact.emailLabel': 'Email',
+      'contact.emailNote': 'Replies in English, Persian and Turkish',
+      'contact.officesLabel': 'Offices',
+      'contact.offices': 'Maslak, Istanbul & Lara, Antalya, Turkey',
+      'contact.officesNote': 'Viewings by appointment, seven days a week',
+      'contact.hoursLabel': 'Advisory',
+      'contact.hours': 'Turkish citizenship, residency & mortgage guidance',
+      'contact.hoursNote': 'Included with every purchase',
+
+      'footer.address': 'Mi Real Estate — Maslak, Istanbul & Lara, Antalya, Turkey',
+      'footer.rights': '© 2026 Mi Real Estate. All rights reserved.',
+      'footer.creditPrefix': 'Designed & Developed by',
+      'footer.creditName': 'Milad Sultani',
+
+      'rooms.living': 'Living Room',
+      'rooms.kitchen': 'Designer Kitchen',
+      'rooms.master': 'Master Suite',
+      'rooms.pool': 'Infinity Pool Deck'
+    },
+
+    fa: {
+      'brand.name': 'املاک Mi',
+      'brand.tagline': 'املاک ترکیه',
+      'nav.home': 'خانه',
+      'nav.listings': 'املاک',
+      'nav.tour': 'تور سه‌بعدی',
+      'nav.contact': 'تماس',
+      'nav.cta': 'رزرو بازدید',
+
+      'hero.eyebrow': 'املاک لوکس · ترکیه',
+      'hero.title1': 'مالک خانه‌ای در',
+      'hero.title2': 'ریویرای ترکیه',
+      'hero.sub': 'ویلاهای رو به تنگه بسفر، عمارت‌های اژه و پنت‌هاوس‌های رو به دریا — انتخابی برای سرمایه‌گذاران و خانواده‌هایی که به ترکیه نقل مکان می‌کنند.',
+      'hero.enter': 'ورود سه‌بعدی به ویلا',
+      'hero.browse': 'مشاهده املاک',
+      'hero.hint': 'برای چرخش بکشید · روی نقطه‌های نورانی کلیک کنید',
+      'hero.loading': 'در حال ساخت ویلای سه‌بعدی',
+
+      'hotspot.entrance': 'ورود به ساختمان',
+      'hotspot.living': 'سالن پذیرایی',
+      'hotspot.terrace': 'تراس رو به دریا',
+
+      'hud.dims': 'ابعاد',
+      'hud.materials': 'مصالح',
+      'hud.exit': 'خروج به نمای بیرون',
+      'hud.hint': 'با درگ کردن ۳۶۰ درجه بچرخید · برای ادامه اسکرول کنید',
+
+      'search.transaction': 'نوع معامله',
+      'search.city': 'شهر',
+      'search.type': 'نوع ملک',
+      'search.price': 'بازه قیمت',
+      'search.cta': 'جستجو',
+      'search.reset': 'حذف فیلترها',
+      'search.summary': '{n} ملک با جستجوی شما مطابقت دارد',
+      'search.summaryAll': '۶ ملک منتخب',
+
+      'listings.eyebrow': 'مجموعه املاک',
+      'listings.title': 'املاک شاخص ترکیه',
+      'listings.lede': 'شش آدرس منتخب در استانبول، آنتالیا، بودروم و ازمیر — هر یک بررسی‌شده، با سند معتبر و آماده مالکیت خارجی.',
+      'listings.emptyTitle': 'ملکی با این فیلترها یافت نشد',
+      'listings.emptyText': 'بازه قیمت یا شهر دیگری را امتحان کنید — یا املاک خارج از فهرست را از ما بخواهید.',
+
+      'card.view': 'جزئیات ملک',
+      'card.tour': 'تور مجازی سه‌بعدی',
+      'card.bed': 'خواب',
+      'card.bath': 'سرویس',
+      'card.perMonth': '/ ماه',
+      'card.citizenship': 'واجد شرایط تابعیت ترکیه (بالای ۴۰۰ هزار دلار)',
+      'card.forSale': 'فروش',
+      'card.forRent': 'اجاره',
+
+      'badge.citizenship': 'واجد شرایط تابعیت',
+      'badge.tour': 'تور مجازی سه‌بعدی',
+
+      'modal.gallery': 'گالری تصاویر',
+      'modal.plan': 'نقشه طبقه',
+      'modal.tour': 'تور ۳۶۰ درجه',
+      'modal.tourText': 'به تور سه‌بعدی ویلا وارد شوید — همان تجربه تعاملی بخش نخست، با چرخش ۳۶۰ درجه و تغییر اتاق.',
+      'modal.tourBtn': 'شروع تور ۳۶۰ درجه',
+      'modal.priceNote': 'قیمت راهنما',
+      'modal.rentNote': 'ماهانه',
+      'modal.specs': 'مشخصات ملک',
+
+      'spec.type': 'نوع',
+      'spec.city': 'شهر',
+      'spec.district': 'منطقه',
+      'spec.area': 'متراژ',
+      'spec.beds': 'اتاق خواب',
+      'spec.baths': 'سرویس بهداشتی',
+      'spec.ownership': 'سند',
+      'spec.delivery': 'تحویل',
+      'spec.citizenship': 'تابعیت',
+      'spec.yes': 'واجد شرایط',
+      'spec.no': 'کمتر از حد نصاب',
+
+      'calc.title': 'ماشین‌حساب تابعیت و اقساط',
+      'calc.sub': 'برآورد طرح پرداخت و بررسی شرایط تابعیت ترکیه (بالای ۴۰۰٬۰۰۰ دلار).',
+      'calc.price': 'قیمت ملک (دلار)',
+      'calc.down': 'پیش‌پرداخت (درصد)',
+      'calc.months': 'مدت (ماه)',
+      'calc.rate': 'نرخ سالانه (درصد)',
+      'calc.monthly': 'قسط ماهانه',
+      'calc.total': 'مبلغ کل',
+      'calc.citizenYes': 'واجد شرایط تابعیت ترکیه — این خرید حد نصاب سرمایه‌گذاری ۴۰۰٬۰۰۰ دلار را برآورده می‌کند.',
+      'calc.citizenNo': 'هنوز به حد نصاب ۴۰۰٬۰۰۰ دلار نرسیده است. {gap} دیگر ارزش ملک لازم است.',
+
+      'form.title': 'رزرو بازدید خصوصی',
+      'form.sub': 'حضوری در ترکیه، یا بازدید ویدیویی زنده از هر نقطه دنیا.',
+      'form.bookingTitle': 'رزرو بازدید حضوری یا آنلاین',
+      'form.bookingSub': 'زمان مناسب خود را انتخاب کنید — تأییدیه ایمیلی ارسال می‌شود.',
+      'form.name': 'نام و نام خانوادگی',
+      'form.namePh': 'نام کامل شما',
+      'form.email': 'ایمیل',
+      'form.emailPh': 'you@email.com',
+      'form.phone': 'تلفن / واتساپ',
+      'form.phonePh': '‎+90 5xx xxx xx xx',
+      'form.visitType': 'نوع بازدید',
+      'form.inPerson': 'حضوری',
+      'form.video': 'بازدید ویدیویی زنده',
+      'form.interest': 'ملک مورد نظر',
+      'form.date': 'تاریخ پیشنهادی',
+      'form.message': 'پیام',
+      'form.messagePh': 'بودجه، زمان‌بندی، سؤال درباره تابعیت…',
+      'form.submit': 'درخواست بازدید',
+      'form.bookingSubmit': 'درخواست این بازدید',
+      'form.note': 'حداکثر یک روز کاری پاسخ می‌دهیم. اطلاعات شما محرمانه می‌ماند.',
+      'form.anyProperty': 'درخواست عمومی',
+      'form.required': 'لطفاً فیلدهای مشخص‌شده را تکمیل کنید.',
+      'form.invalidEmail': 'لطفاً یک ایمیل معتبر وارد کنید.',
+      'form.sending': 'در حال ارسال…',
+      'form.success': 'سپاسگزاریم — درخواست شما ارسال شد. مشاور ما تا یک روز کاری پاسخ می‌دهد.',
+      'form.error': 'ارسال انجام نشد. دوباره تلاش کنید یا به miladsultani852@gmail.com ایمیل بزنید.',
+
+      'contact.eyebrow': 'گفتگو با مشاور',
+      'contact.title': 'آدرس شما در ترکیه را پیدا کنیم',
+      'contact.sub': 'بگویید چه می‌خواهید. حداکثر یک روز کاری با فهرست پیشنهادی، بررسی سند و برنامه بازدید خصوصی پاسخ می‌دهیم.',
+      'contact.emailLabel': 'ایمیل',
+      'contact.emailNote': 'پاسخ به انگلیسی، فارسی و ترکی',
+      'contact.officesLabel': 'دفاتر',
+      'contact.offices': 'ماسلاک، استانبول و لارا، آنتالیا، ترکیه',
+      'contact.officesNote': 'بازدید با هماهنگی قبلی، هفت روز هفته',
+      'contact.hoursLabel': 'مشاوره',
+      'contact.hours': 'تابعیت، اقامت و راهنمای وام مسکن ترکیه',
+      'contact.hoursNote': 'همراه با هر خرید',
+
+      'footer.address': 'املاک Mi — ماسلاک، استانبول و لارا، آنتالیا، ترکیه',
+      'footer.rights': '© ۲۰۲۶ املاک Mi. تمام حقوق محفوظ است.',
+      'footer.creditPrefix': 'طراح و توسعه‌دهنده سایت:',
+      'footer.creditName': 'میلاد سلطانی',
+
+      'rooms.living': 'سالن پذیرایی',
+      'rooms.kitchen': 'آشپزخانه',
+      'rooms.master': 'سوئیت مستر',
+      'rooms.pool': 'استخر بی‌نهایت'
+    }
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* 2. Filter options                                                   */
+  /* ------------------------------------------------------------------ */
+  filters: {
+    transaction: [
+      { v: 'any',         en: 'Buy or rent',        fa: 'خرید یا اجاره' },
+      { v: 'buy',         en: 'Buy',                fa: 'خرید' },
+      { v: 'rent',        en: 'Rent',               fa: 'اجاره' },
+      { v: 'citizenship', en: 'Citizenship eligible', fa: 'واجد شرایط تابعیت' }
+    ],
+    city: [
+      { v: 'any',      en: 'All cities',        fa: 'همه شهرها' },
+      { v: 'istanbul', en: 'Istanbul',          fa: 'استانبول' },
+      { v: 'antalya',  en: 'Antalya',           fa: 'آنتالیا' },
+      { v: 'bodrum',   en: 'Bodrum',            fa: 'بودروم' },
+      { v: 'izmir',    en: 'Izmir',             fa: 'ازمیر' }
+    ],
+    type: [
+      { v: 'any',        en: 'All property types', fa: 'همه انواع ملک' },
+      { v: 'villa',      en: 'Luxury villa',       fa: 'ویلای لوکس' },
+      { v: 'apartment',  en: 'Sea-view apartment', fa: 'آپارتمان رو به دریا' },
+      { v: 'penthouse',  en: 'Penthouse',          fa: 'پنت‌هاوس' },
+      { v: 'commercial', en: 'Commercial',         fa: 'تجاری' }
+    ],
+    price: [
+      { v: 'any',     en: 'Any price',      fa: 'هر قیمت' },
+      { v: '0-300',   en: 'Up to $300K',    fa: 'تا ۳۰۰ هزار دلار' },
+      { v: '300-500', en: '$300K – $500K',  fa: '۳۰۰ تا ۵۰۰ هزار دلار' },
+      { v: '500-1000',en: '$500K – $1M',    fa: '۵۰۰ هزار تا ۱ میلیون دلار' },
+      { v: '1000-2000',en:'$1M – $2M',      fa: '۱ تا ۲ میلیون دلار' },
+      { v: '2000-',   en: '$2M+',           fa: 'بیش از ۲ میلیون دلار' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* 3. Interior rooms used by the 3D walkthrough                        */
+  /* ------------------------------------------------------------------ */
+  rooms: [
+    {
+      id: 'living',
+      name: { en: 'Panoramic Living Room', fa: 'سالن پذیرایی پانوراما' },
+      dims: { en: '9.5 × 6.2 m · 3.4 m ceiling', fa: '۹٫۵ × ۶٫۲ متر · سقف ۳٫۴ متر' },
+      materials: { en: 'Travertine, oak, brushed brass', fa: 'تراورتن، بلوط، برنج مات' }
+    },
+    {
+      id: 'kitchen',
+      name: { en: 'Designer Kitchen', fa: 'آشپزخانه طراحی‌شده' },
+      dims: { en: '6.4 × 4.2 m · marble island', fa: '۶٫۴ × ۴٫۲ متر · جزیره مرمر' },
+      materials: { en: 'Calacatta marble, matte lacquer', fa: 'مرمر کالاکاتا، لاک مات' }
+    },
+    {
+      id: 'master',
+      name: { en: 'Master Suite', fa: 'سوئیت مستر' },
+      dims: { en: '7.2 × 5.4 m · sea-facing', fa: '۷٫۲ × ۵٫۴ متر · رو به دریا' },
+      materials: { en: 'Walnut, linen, soft brass', fa: 'گردو، کتان، برنج' }
+    },
+    {
+      id: 'pool',
+      name: { en: 'Infinity Pool Deck', fa: 'عرشه استخر بی‌نهایت' },
+      dims: { en: '12 × 5 m · 24 m infinity edge', fa: '۱۲ × ۵ متر · لبه بی‌نهایت ۲۴ متر' },
+      materials: { en: 'Travertine deck, mosaic pool', fa: 'عرشه تراورتن، استخر موزاییک' }
+    }
+  ],
+
+  /* ------------------------------------------------------------------ */
+  /* 4. The six listings                                                 */
+  /* ------------------------------------------------------------------ */
+  properties: [
+    {
+      id: 'bosphorus-villa',
+      city: 'istanbul',
+      type: 'villa',
+      transaction: ['buy', 'rent'],
+      price: 1850000,
+      rent: 9500,
+      area: 450,
+      beds: 5,
+      baths: 5,
+      citizenship: true,
+      delivery: { en: 'Ready to move', fa: 'آماده تحویل' },
+      title: { en: 'Bosphorus View Luxury Villa', fa: 'ویلای لوکس رو به تنگه بسفر' },
+      district: { en: 'Bebek, Istanbul', fa: 'ببک، استانبول' },
+      desc: {
+        en: 'A four-storey stone villa above Bebek bay with an uninterrupted Bosphorus panorama, private lift, infinity pool and a landscaped garden of cypress and olive.',
+        fa: 'ویلای سنگی چهارطبقه در بالای خلیج ببک با چشم‌انداز بی‌وقفه تنگه بسفر، آسانسور اختصاصی، استخر بی‌نهایت و باغی از درختان سرو و زیتون.'
+      },
+      images: [
+        'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=80'
+      ]
+    },
+    {
+      id: 'lara-penthouse',
+      city: 'antalya',
+      type: 'penthouse',
+      transaction: ['buy', 'rent'],
+      price: 680000,
+      rent: 4200,
+      area: 280,
+      beds: 4,
+      baths: 3,
+      citizenship: true,
+      delivery: { en: 'Ready to move', fa: 'آماده تحویل' },
+      title: { en: 'Lara Beachfront Sky Penthouse', fa: 'پنت‌هاوس آسمانی ساحل لارا' },
+      district: { en: 'Lara, Antalya', fa: 'لارا، آنتالیا' },
+      desc: {
+        en: 'Duplex penthouse on the Lara seafront with a 60 m² wraparound terrace, floor-to-ceiling glazing and direct beach access through a private residents path.',
+        fa: 'پنت‌هاوس دوبلکس در خط ساحلی لارا با تراس ۶۰ متری، شیشه‌های سراسری و دسترسی مستقیم به ساحل از مسیر اختصاصی ساکنان.'
+      },
+      images: [
+        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1400&q=80'
+      ]
+    },
+    {
+      id: 'yalikavak-villa',
+      city: 'bodrum',
+      type: 'villa',
+      transaction: ['buy', 'rent'],
+      price: 1250000,
+      rent: 7000,
+      area: 360,
+      beds: 4,
+      baths: 4,
+      citizenship: true,
+      delivery: { en: 'Ready to move', fa: 'آماده تحویل' },
+      title: { en: 'Yalikavak Marina Stone Villa', fa: 'ویلای سنگی مارینا یالیکاواک' },
+      district: { en: 'Yalikavak, Bodrum', fa: 'یالیکاواک، بودروم' },
+      desc: {
+        en: 'Hand-cut Bodrum stone, whitewashed terraces and a private pool overlooking Yalikavak Marina — five minutes from the marina promenade and its restaurants.',
+        fa: 'سنگ تراشیده بودروم، تراس‌های سفید و استخر اختصاصی با چشم‌انداز مارینا یالیکاواک — پنج دقیقه از بلوار مارینا و رستوران‌های آن.'
+      },
+      images: [
+        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1400&q=80'
+      ]
+    },
+    {
+      id: 'levent-residence',
+      city: 'istanbul',
+      type: 'apartment',
+      transaction: ['buy', 'rent'],
+      price: 440000,
+      rent: 2600,
+      area: 165,
+      beds: 3,
+      baths: 2,
+      citizenship: true,
+      delivery: { en: 'Q4 2026', fa: 'پایان ۲۰۲۶' },
+      title: { en: 'Levent Financial District Residence', fa: 'رزیدنس منطقه مالی لِوِنت' },
+      district: { en: 'Levent, Istanbul', fa: 'لِوِنت، استانبول' },
+      desc: {
+        en: 'A high-floor residence in a serviced tower in Levent: concierge, indoor pool, gym and rental management — the most liquid address in Istanbul for investors.',
+        fa: 'یک واحد طبقه بالا در برج خدمات‌محور لِوِنت: کانسیِرج، استخر سرپوشیده، باشگاه و مدیریت اجاره — نقدشونده‌ترین آدرس استانبول برای سرمایه‌گذاران.'
+      },
+      images: [
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1400&q=80'
+      ]
+    },
+    {
+      id: 'konyaalti-apartment',
+      city: 'antalya',
+      type: 'apartment',
+      transaction: ['buy', 'rent'],
+      price: 290000,
+      rent: 1450,
+      area: 135,
+      beds: 2,
+      baths: 2,
+      citizenship: false,
+      delivery: { en: 'Ready to move', fa: 'آماده تحویل' },
+      title: { en: 'Konyaalti Sea-View Modern Apartment', fa: 'آپارتمان مدرن رو به دریا در کونیا آلتی' },
+      district: { en: 'Konyaalti, Antalya', fa: 'کونیا آلتی، آنتالیا' },
+      desc: {
+        en: 'Bright corner apartment two streets from Konyaalti beach, with a 22 m² balcony facing the Beydaglari mountains and a shared pool in a gated garden.',
+        fa: 'آپارتمان روشن نبش، دو خیابان تا ساحل کونیا آلتی، با بالکن ۲۲ متری رو به کوه‌های بیداغلاری و استخر مشترک در محوطه بسته.'
+      },
+      images: [
+        'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600047509358-9dc75507daeb?auto=format&fit=crop&w=1400&q=80'
+      ]
+    },
+    {
+      id: 'cesme-villa',
+      city: 'izmir',
+      type: 'villa',
+      transaction: ['buy', 'rent'],
+      price: 920000,
+      rent: 5800,
+      area: 310,
+      beds: 4,
+      baths: 4,
+      citizenship: true,
+      delivery: { en: 'Ready to move', fa: 'آماده تحویل' },
+      title: { en: 'Cesme Aegean Coastal Villa', fa: 'ویلای ساحلی اژه در چشمه' },
+      district: { en: 'Cesme, Izmir', fa: 'چشمه، ازمیر' },
+      desc: {
+        en: 'Single-storey Aegean villa set in an olive grove, with a 14 m pool, outdoor kitchen and sunset views over the Cesme peninsula and Chios strait.',
+        fa: 'ویلای تک‌طبقه اژه‌ای در دل باغ زیتون، با استخر ۱۴ متری، آشپزخانه روباز و چشم‌انداز غروب بر شبه‌جزیره چشمه و تنگه خیوس.'
+      },
+      images: [
+        'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1400&q=80',
+        'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80'
+      ]
+    }
+  ]
+};
+</script>
+<script>
+/* ============================================================================
+   APP CORE — language switching, filters, listing cards, modal, calculator,
+   forms. No build step, no framework.
+   ========================================================================== */
+(function () {
+  'use strict';
+  const D = SITE_DATA;
+
+  /* ---------- language ---------- */
+  let lang = 'en';
+  try { lang = localStorage.getItem('mi-lang') || 'en'; } catch (e) { lang = 'en'; }
+  if (lang !== 'fa') lang = 'en';
+
+  const t = (key) => (D.i18n[lang] && D.i18n[lang][key]) || D.i18n.en[key] || key;
+  const isFa = () => lang === 'fa';
+  const L = (obj) => (obj && (obj[lang] || obj.en)) || '';
+  const num = (n) => new Intl.NumberFormat(isFa() ? 'fa-IR' : 'en-US').format(Math.round(n));
+  const money = (n) => '$' + num(n);
+
+  /* ---------- helpers ---------- */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const cityName = (v) => {
+    const c = D.filters.city.find((x) => x.v === v);
+    return c ? (isFa() ? c.fa : c.en) : v;
+  };
+  const typeName = (v) => {
+    const c = D.filters.type.find((x) => x.v === v);
+    return c ? (isFa() ? c.fa : c.en) : v;
+  };
+
+  /* ======================================================================
+     1. Language application
+     ====================================================================== */
+  function applyLang() {
+    const html = document.documentElement;
+    html.lang = isFa() ? 'fa' : 'en';
+    html.dir = isFa() ? 'rtl' : 'ltr';
+    document.title = isFa()
+      ? 'املاک Mi — ویلا و خانه‌های لوکس رو به دریا در ترکیه'
+      : 'Mi Real Estate — Luxury Villas & Sea-View Residences in Turkey';
+
+    $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    $$('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+    $$('[data-lang-opt]').forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.langOpt === lang);
+    });
+
+    renderFilterOptions();
+    renderCards();
+    renderInterestOptions();
+    updateCalc();
+    window.dispatchEvent(new CustomEvent('mi:lang', { detail: { lang } }));
+  }
+
+  function setLang(next) {
+    lang = next === 'fa' ? 'fa' : 'en';
+    try { localStorage.setItem('mi-lang', lang); } catch (e) {}
+    applyLang();
+  }
+
+  $('#lang-toggle').addEventListener('click', () => setLang(isFa() ? 'en' : 'fa'));
+
+  /* ======================================================================
+     2. Header + mobile menu
+     ====================================================================== */
+  const header = $('#site-header');
+  const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const burger = $('#nav-burger');
+  const mobileMenu = $('#mobile-menu');
+  const closeMenu = () => {
+    burger.setAttribute('aria-expanded', 'false');
+    mobileMenu.classList.remove('is-open');
+  };
+  burger.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(open));
+    mobileMenu.classList.toggle('is-open', open);
+  });
+  $$('#mobile-menu a').forEach((a) => a.addEventListener('click', closeMenu));
+
+  /* ======================================================================
+     3. Filters + listings
+     ====================================================================== */
+  const state = { transaction: 'any', city: 'any', type: 'any', price: 'any' };
+
+  function fillSelect(select, options, current) {
+    select.innerHTML = options
+      .map((o) => `<option value="${o.v}">${isFa() ? o.fa : o.en}</option>`)
+      .join('');
+    select.value = current;
+  }
+
+  function renderFilterOptions() {
+    fillSelect($('#f-transaction'), D.filters.transaction, state.transaction);
+    fillSelect($('#f-city'), D.filters.city, state.city);
+    fillSelect($('#f-type'), D.filters.type, state.type);
+    fillSelect($('#f-price'), D.filters.price, state.price);
+  }
+
+  function inPriceBand(price, band) {
+    if (band === 'any') return true;
+    const [min, max] = band.split('-');
+    const lo = Number(min) * 1000;
+    const hi = max === '' ? Infinity : Number(max) * 1000;
+    return price >= lo && price < hi;
+  }
+
+  function filtered() {
+    return D.properties.filter((p) => {
+      if (state.city !== 'any' && p.city !== state.city) return false;
+      if (state.type !== 'any' && p.type !== state.type) return false;
+      if (state.transaction === 'buy' && !p.transaction.includes('buy')) return false;
+      if (state.transaction === 'rent' && !p.transaction.includes('rent')) return false;
+      if (state.transaction === 'citizenship' && !p.citizenship) return false;
+      if (!inPriceBand(p.price, state.price)) return false;
+      return true;
+    });
+  }
+
+  function cardHTML(p) {
+    const rent = state.transaction === 'rent';
+    const price = rent ? p.rent : p.price;
+    const badges = [];
+    if (p.citizenship) badges.push(`<span class="badge badge-gold">${t('card.citizenship')}</span>`);
+    if (rent) badges.push(`<span class="badge badge-glass">${t('card.forRent')}</span>`);
+    return `
+      <article class="card reveal" data-id="${p.id}">
+        <div class="card-media">
+          <img src="${p.images[0]}" alt="${L(p.title)}" loading="lazy" decoding="async">
+          <div class="card-badges">${badges.join('')}</div>
+          <button class="card-tour" type="button" data-tour="${p.id}">
+            <i aria-hidden="true"></i><span>${t('card.tour')}</span>
+          </button>
+        </div>
+        <div class="card-body">
+          <p class="card-loc">${L(p.district)}</p>
+          <h3 class="card-title">${L(p.title)}</h3>
+          <p class="card-price">${money(price)}${rent ? `<small>${t('card.perMonth')}</small>` : ''}</p>
+          <div class="card-specs">
+            <span><b>${num(p.area)}</b> m²</span>
+            <span><b>${num(p.beds)}</b> ${t('card.bed')}</span>
+            <span><b>${num(p.baths)}</b> ${t('card.bath')}</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-gold" type="button" data-open="${p.id}">${t('card.view')}</button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  const grid = $('#property-grid');
+
+  function renderCards() {
+    const list = filtered();
+    grid.innerHTML = list.length
+      ? list.map(cardHTML).join('')
+      : `<div class="empty-state">
+           <strong>${t('listings.emptyTitle')}</strong>
+           <span>${t('listings.emptyText')}</span>
+         </div>`;
+    $('#search-summary').textContent =
+      list.length === D.properties.length
+        ? t('search.summaryAll')
+        : t('search.summary').replace('{n}', num(list.length));
+    observeReveals();
+  }
+
+  grid.addEventListener('click', (e) => {
+    const open = e.target.closest('[data-open]');
+    if (open) { openModal(open.dataset.open); return; }
+    const tour = e.target.closest('[data-tour]');
+    if (tour) launchTour(tour.dataset.tour);
+  });
+
+  const readFilters = () => {
+    state.transaction = $('#f-transaction').value;
+    state.city = $('#f-city').value;
+    state.type = $('#f-type').value;
+    state.price = $('#f-price').value;
+  };
+  ['f-transaction', 'f-city', 'f-type', 'f-price'].forEach((id) => {
+    $('#' + id).addEventListener('change', () => { readFilters(); renderCards(); });
+  });
+  $('#search-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    readFilters();
+    renderCards();
+    $('#listings').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('#reset-filters').addEventListener('click', () => {
+    Object.assign(state, { transaction: 'any', city: 'any', type: 'any', price: 'any' });
+    renderFilterOptions();
+    renderCards();
+  });
+
+  /* ======================================================================
+     4. Property modal
+     ====================================================================== */
+  const modal = $('#property-modal');
+  let current = null;
+  let lastFocus = null;
+
+  function specRows(p) {
+    return [
+      [t('spec.type'), typeName(p.type)],
+      [t('spec.city'), cityName(p.city)],
+      [t('spec.district'), L(p.district)],
+      [t('spec.area'), num(p.area) + ' m²'],
+      [t('spec.beds'), num(p.beds)],
+      [t('spec.baths'), num(p.baths)],
+      [t('spec.ownership'), isFa() ? 'سند تک‌برگ' : 'Freehold title deed'],
+      [t('spec.delivery'), L(p.delivery)],
+      [t('spec.citizenship'), p.citizenship ? t('spec.yes') : t('spec.no')]
+    ];
+  }
+
+  function planSVG(p) {
+    const label = (x, y, text, size) =>
+      `<text x="${x}" y="${y}" fill="#e9d18a" font-size="${size || 11}" font-family="${isFa() ? 'Vazirmatn,sans-serif' : 'Inter,sans-serif'}" text-anchor="middle">${text}</text>`;
+    const room = (x, y, w, h, name, fill) =>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#d4af37" stroke-opacity=".5" stroke-width="1.2" rx="3"/>` +
+      label(x + w / 2, y + h / 2 + 4, name);
+    const living = isFa() ? 'پذیرایی' : 'Living';
+    const kitchen = isFa() ? 'آشپزخانه' : 'Kitchen';
+    const bed = isFa() ? 'خواب' : 'Bed';
+    const bath = isFa() ? 'سرویس' : 'Bath';
+    const terrace = isFa() ? 'تراس' : 'Terrace';
+    const pool = isFa() ? 'استخر' : 'Pool';
+    const beds = Math.min(p.beds, 3);
+    let rooms = '';
+    rooms += room(24, 24, 196, 272, living, 'rgba(212,175,55,.12)');
+    rooms += room(228, 24, 118, 104, kitchen, 'rgba(255,255,255,.05)');
+    if (beds >= 1) rooms += room(354, 24, 102, 104, bed + ' 1', 'rgba(255,255,255,.05)');
+    if (beds >= 2) rooms += room(228, 136, 118, 92, bed + ' 2', 'rgba(255,255,255,.05)');
+    rooms += room(354, 136, 50, 92, bath, 'rgba(255,255,255,.03)');
+    if (beds >= 3) rooms += room(410, 136, 46, 92, bed + ' 3', 'rgba(255,255,255,.05)');
+    rooms += room(228, 236, 228, 60, p.type === 'villa' ? pool : terrace, 'rgba(90,160,190,.16)');
+    return `
+      <rect x="10" y="10" width="460" height="300" fill="none" stroke="#d4af37" stroke-opacity=".35" stroke-dasharray="6 6" rx="6"/>
+      ${rooms}
+      <text x="24" y="14" fill="#f8f6f1" font-size="9" font-family="Inter,sans-serif" opacity=".55">${num(p.area)} m²</text>`;
+  }
+
+  function renderModalMedia(p) {
+    $('#m-main').src = p.images[0];
+    $('#m-main').alt = L(p.title);
+    $('#m-thumbs').innerHTML = p.images
+      .map((src, i) => `<button type="button" class="${i === 0 ? 'is-active' : ''}" data-img="${i}"><img src="${src}" alt=""></button>`)
+      .join('');
+    $('#m-plan').innerHTML = planSVG(p);
+    setTab('gallery');
+  }
+
+  function setTab(tab) {
+    $$('.media-tab').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === tab));
+    $('#m-stage').classList.toggle('is-hidden', tab !== 'gallery');
+    $('#m-thumbs').style.display = tab === 'gallery' ? 'flex' : 'none';
+    $('#m-plan-stage').classList.toggle('is-visible', tab === 'plan');
+    $('#m-tour-stage').classList.toggle('is-visible', tab === 'tour');
+  }
+  $$('.media-tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  $('#m-thumbs').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-img]');
+    if (!btn) return;
+    $('#m-main').src = current.images[Number(btn.dataset.img)];
+    $$('#m-thumbs button').forEach((b) => b.classList.toggle('is-active', b === btn));
+  });
+
+  function openModal(id) {
+    const p = D.properties.find((x) => x.id === id);
+    if (!p) return;
+    current = p;
+    lastFocus = document.activeElement;
+
+    $('#m-title').textContent = L(p.title);
+    $('#m-loc').textContent = L(p.district);
+    $('#m-desc').textContent = L(p.desc);
+    $('#m-price').innerHTML =
+      money(p.price) + `<small>${t('modal.priceNote')}</small>`;
+    $('#m-badges').innerHTML =
+      (p.citizenship ? `<span class="badge badge-gold">${t('badge.citizenship')}</span>` : '') +
+      `<span class="badge badge-glass">${t('badge.tour')}</span>` +
+      `<span class="badge badge-glass">${typeName(p.type)}</span>`;
+    $('#m-specs').innerHTML = specRows(p)
+      .map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`)
+      .join('');
+
+    renderModalMedia(p);
+
+    // calculator seeded with this property
+    $('#k-price').value = p.price;
+    updateCalc();
+
+    // booking form interest
+    const interest = $('#b-interest');
+    interest.innerHTML = `<option value="${L(p.title)}">${L(p.title)}</option>`;
+    interest.value = L(p.title);
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#m-thumbs button') && $('#m-thumbs button').focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    current = null;
+    if (lastFocus) lastFocus.focus();
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  function launchTour(id) {
+    if (!modal.hidden) closeModal();
+    if (window.Mi3D) {
+      window.Mi3D.enter('living');
+      $('#home').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  $('#m-tour-btn').addEventListener('click', () => launchTour(current && current.id));
+
+  /* ======================================================================
+     5. Citizenship & installment calculator
+     ====================================================================== */
+  function updateCalc() {
+    const price = Math.max(0, Number($('#k-price').value) || 0);
+    const downPct = Math.min(90, Math.max(0, Number($('#k-down').value) || 0));
+    const months = Math.min(120, Math.max(1, Number($('#k-months').value) || 1));
+    const rate = Math.max(0, Number($('#k-rate').value) || 0);
+
+    const principal = price * (1 - downPct / 100);
+    const r = rate / 100 / 12;
+    const monthly = r > 0
+      ? (principal * r) / (1 - Math.pow(1 + r, -months))
+      : principal / months;
+    const total = monthly * months + price * (downPct / 100);
+
+    $('#k-monthly').textContent = money(monthly || 0);
+    $('#k-total').textContent = money(total || 0);
+
+    const citizen = $('#k-citizen');
+    const gap = Math.max(0, D.citizenshipThreshold - price);
+    citizen.className = 'calc-citizen ' + (price >= D.citizenshipThreshold ? 'is-yes' : 'is-no');
+    citizen.textContent = price >= D.citizenshipThreshold
+      ? t('calc.citizenYes')
+      : t('calc.citizenNo').replace('{gap}', money(gap));
+  }
+  ['k-price', 'k-down', 'k-months', 'k-rate'].forEach((id) =>
+    $('#' + id).addEventListener('input', updateCalc)
+  );
+
+  /* ======================================================================
+     6. Forms → Formspree
+     ====================================================================== */
+  function renderInterestOptions() {
+    const select = $('#c-interest');
+    if (!select) return;
+    const prev = select.value;
+    select.innerHTML =
+      `<option value="${t('form.anyProperty')}">${t('form.anyProperty')}</option>` +
+      D.properties.map((p) => `<option value="${L(p.title)}">${L(p.title)}</option>`).join('');
+    if (prev) select.value = prev;
+  }
+
+  function setStatus(el, kind, html) {
+    el.className = 'form-status is-visible ' + (kind === 'ok' ? 'is-ok' : 'is-err');
+    el.innerHTML = html;
+  }
+  function clearStatus(el) { el.className = 'form-status'; el.innerHTML = ''; }
+
+  function validate(form) {
+    let ok = true;
+    let emailBad = false;
+    $$('.field', form).forEach((f) => f.classList.remove('has-error'));
+    $$('[required]', form).forEach((input) => {
+      const field = input.closest('.field');
+      const empty = !String(input.value || '').trim();
+      const badEmail = input.type === 'email' && !empty && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value);
+      if (empty || badEmail) {
+        ok = false;
+        if (field) field.classList.add('has-error');
+        if (badEmail) emailBad = true;
+      }
+    });
+    return { ok, emailBad };
+  }
+
+  async function handleSubmit(form, statusEl, e) {
+    e.preventDefault();
+    clearStatus(statusEl);
+    const { ok, emailBad } = validate(form);
+    if (!ok) {
+      setStatus(statusEl, 'err', `<b>${t('form.required')}</b> ${emailBad ? t('form.invalidEmail') : ''}`);
+      return;
+    }
+    const button = $('button[type="submit"]', form);
+    const original = button.textContent;
+    button.disabled = true;
+    button.textContent = t('form.sending');
+
+    const payload = Object.fromEntries(new FormData(form).entries());
+    payload._subject = 'Mi Real Estate — ' + (payload.property_interest || 'Enquiry');
+    payload.language = isFa() ? 'Persian' : 'English';
+    payload.page = 'mi-real-estate';
+
+    try {
+      const res = await fetch(D.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      setStatus(statusEl, 'ok', `<b>✓</b> <span>${t('form.success')}</span>`);
+      form.reset();
+      if (form.id === 'contact-form') renderInterestOptions();
+    } catch (err) {
+      setStatus(statusEl, 'err', `<b>!</b> <span>${t('form.error')}</span>`);
+    } finally {
+      button.disabled = false;
+      button.textContent = original;
+    }
+  }
+
+  $('#contact-form').addEventListener('submit', (e) => handleSubmit(e.currentTarget, $('#contact-status'), e));
+  $('#booking-form').addEventListener('submit', (e) => handleSubmit(e.currentTarget, $('#booking-status'), e));
+
+  // dates can't be in the past
+  const today = new Date().toISOString().split('T')[0];
+  $$('input[type="date"]').forEach((input) => input.setAttribute('min', today));
+
+  /* ======================================================================
+     7. Scroll reveal
+     ====================================================================== */
+  let observer = null;
+  function observeReveals() {
+    if (!('IntersectionObserver' in window)) {
+      $$('.reveal').forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    if (!observer) {
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }
+    $$('.reveal:not(.is-in)').forEach((el) => observer.observe(el));
+  }
+
+  /* ---------- boot ---------- */
+  renderFilterOptions();
+  renderInterestOptions();
+  applyLang();
+  observeReveals();
+
+  // small public API used by the 3D module
+  window.Mi = { t, getLang: () => lang, L, num, money, openModal, closeModal };
+})();
+</script>
+<script>
+/* ============================================================================
+   APP 3D — Three.js villa, click-to-enter cinematic transition and the
+   360° interior room explorer. Loaded from CDN, no build step required.
+   ========================================================================== */
+(function () {
+  'use strict';
+  const D = SITE_DATA;
+  const hero = document.querySelector('.hero');
+  const canvas = document.getElementById('villa-canvas');
+  const loader = document.getElementById('scene-loader');
+  const veilEl = document.getElementById('scene-veil');
+  const hotspotsEl = document.getElementById('hotspots');
+  const hud = document.getElementById('hud');
+  const hudRooms = document.getElementById('hud-rooms');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  function fallback() {
+    hero.classList.add('is-3d-off');
+    hotspotsEl.style.display = 'none';
+    loader.classList.add('is-done');
+    canvas.style.display = 'none';
+  }
+
+  let api = { enter() {}, exit() {}, setRoom() {}, ready: false };
+  window.Mi3D = api;
+
+  (async function boot() {
+    let THREE;
+    try {
+      THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+    } catch (err) {
+      fallback();
+      return;
+    }
+
+    /* ---------------- renderer / scene / camera ---------------- */
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    } catch (err) { fallback(); return; }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.02;
+    if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x1a2233, 70, 200);
+
+    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 400);
+    camera.position.set(17, 8.6, 21);
+
+    /* ---------------- sky ---------------- */
+    const skyCanvas = document.createElement('canvas');
+    skyCanvas.width = 8; skyCanvas.height = 256;
+    const sctx = skyCanvas.getContext('2d');
+    const grad = sctx.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0.00, '#0a1122');
+    grad.addColorStop(0.34, '#22314a');
+    grad.addColorStop(0.56, '#5d5a68');
+    grad.addColorStop(0.70, '#b98d5f');
+    grad.addColorStop(0.82, '#e7c396');
+    grad.addColorStop(1.00, '#f3dcbb');
+    sctx.fillStyle = grad; sctx.fillRect(0, 0, 8, 256);
+    const skyTex = new THREE.CanvasTexture(skyCanvas);
+    if ('colorSpace' in skyTex) skyTex.colorSpace = THREE.SRGBColorSpace;
+    const sky = new THREE.Mesh(
+      new THREE.SphereGeometry(190, 32, 20),
+      new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false })
+    );
+    scene.add(sky);
+
+    /* ---------------- lights ---------------- */
+    scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x3a2f22, 0.85));
+
+    const sun = new THREE.DirectionalLight(0xffe7c2, 2.5);
+    sun.position.set(26, 30, 20);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.near = 1;
+    sun.shadow.camera.far = 110;
+    sun.shadow.camera.left = -34;
+    sun.shadow.camera.right = 34;
+    sun.shadow.camera.top = 34;
+    sun.shadow.camera.bottom = -34;
+    sun.shadow.bias = -0.0006;
+    scene.add(sun);
+
+    const rim = new THREE.DirectionalLight(0x8fb6ff, 0.5);
+    rim.position.set(-24, 14, -18);
+    scene.add(rim);
+
+    /* ---------------- materials ---------------- */
+    const mat = {
+      plaster: new THREE.MeshStandardMaterial({ color: 0xf1ece2, roughness: 0.86, metalness: 0.02 }),
+      plaster2: new THREE.MeshStandardMaterial({ color: 0xe4ddd0, roughness: 0.9 }),
+      stone: new THREE.MeshStandardMaterial({ color: 0xc8bda9, roughness: 0.95 }),
+      stoneDark: new THREE.MeshStandardMaterial({ color: 0x8d8474, roughness: 0.95 }),
+      deck: new THREE.MeshStandardMaterial({ color: 0xcfc3ad, roughness: 0.9 }),
+      wood: new THREE.MeshStandardMaterial({ color: 0x4a3122, roughness: 0.62 }),
+      woodLight: new THREE.MeshStandardMaterial({ color: 0xa77b4f, roughness: 0.7 }),
+      glass: new THREE.MeshStandardMaterial({
+        color: 0xa9cbdd, roughness: 0.08, metalness: 0.35,
+        transparent: true, opacity: 0.34, side: THREE.DoubleSide
+      }),
+      gold: new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.28, metalness: 0.92 }),
+      dark: new THREE.MeshStandardMaterial({ color: 0x191a20, roughness: 0.55 }),
+      water: new THREE.MeshStandardMaterial({ color: 0x2b8ba3, roughness: 0.1, metalness: 0.45, transparent: true, opacity: 0.92 }),
+      sea: new THREE.MeshStandardMaterial({ color: 0x123a4d, roughness: 0.16, metalness: 0.62 }),
+      glow: new THREE.MeshBasicMaterial({ color: 0xffc98a, transparent: true, opacity: 0.3 }),
+      fabric: new THREE.MeshStandardMaterial({ color: 0xcfc6b6, roughness: 0.95 }),
+      fabricDark: new THREE.MeshStandardMaterial({ color: 0x6b6257, roughness: 0.95 }),
+      marble: new THREE.MeshStandardMaterial({ color: 0xf2efe8, roughness: 0.25, metalness: 0.08 }),
+      foliage: new THREE.MeshStandardMaterial({ color: 0x3f6b46, roughness: 0.9 }),
+      foliage2: new THREE.MeshStandardMaterial({ color: 0x2f5638, roughness: 0.9 }),
+      soil: new THREE.MeshStandardMaterial({ color: 0x2c2419, roughness: 1 }),
+      white: new THREE.MeshStandardMaterial({ color: 0xf6f2ea, roughness: 0.6 })
+    };
+
+    const box = (parent, w, h, d, m, x, y, z, opts) => {
+      const o = opts || {};
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+      mesh.position.set(x, y, z);
+      if (o.ry) mesh.rotation.y = o.ry;
+      mesh.castShadow = o.cast !== false;
+      mesh.receiveShadow = o.receive !== false;
+      parent.add(mesh);
+      return mesh;
+    };
+    const plane = (parent, w, h, m, x, y, z, rx, ry) => {
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+      mesh.position.set(x, y, z);
+      if (rx) mesh.rotation.x = rx;
+      if (ry) mesh.rotation.y = ry;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    };
+
+    /* ---------------- ground, sea, deck ---------------- */
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(520, 520), mat.sea);
+    sea.rotation.x = -Math.PI / 2;
+    sea.position.y = -1.4;
+    scene.add(sea);
+
+    const plateau = box(scene, 44, 1.4, 34, mat.stone, -2, -0.7, 1);
+    plateau.castShadow = false;
+
+    box(scene, 40, 0.16, 30, mat.deck, -2, 0.05, 1, { cast: false });
+
+    /* low garden wall at the sea edge */
+    box(scene, 40, 0.9, 0.5, mat.stoneDark, -2, 0.45, 15.4, { cast: false });
+
+    /* ---------------- villa (exterior group) ---------------- */
+    const exterior = new THREE.Group();
+    scene.add(exterior);
+
+    const VX = -2;              // villa centre x
+    const GROUND_H = 3.4;       // ground floor height
+    const UPPER_H = 3.2;
+
+    // base slab
+    box(exterior, 13.8, 0.4, 10.6, mat.stone, VX, 0.2, 0);
+
+    // ---- ground floor shell ----
+    box(exterior, 12, GROUND_H, 0.3, mat.plaster, VX, GROUND_H / 2 + 0.4, -4.35);      // back wall
+    box(exterior, 0.3, GROUND_H, 9, mat.plaster, VX - 6, GROUND_H / 2 + 0.4, 0);        // left wall
+    box(exterior, 0.3, GROUND_H, 9, mat.plaster, VX + 6, GROUND_H / 2 + 0.4, 0);        // right wall
+    box(exterior, 3.1, GROUND_H, 0.3, mat.plaster, VX + 4.45, GROUND_H / 2 + 0.4, 4.35); // front pier (entrance)
+
+    // glass curtain wall (front left)
+    const glassWall = plane(exterior, 8.6, 2.9, mat.glass, VX - 1.6, 1.95, 4.34, 0, 0);
+    glassWall.castShadow = false;
+    plane(exterior, 8.4, 2.7, mat.glow, VX - 1.6, 1.95, 4.18, 0, 0);
+
+    // mullions
+    for (let i = 0; i <= 5; i++) {
+      box(exterior, 0.08, 3.0, 0.1, mat.dark, VX - 5.8 + i * 1.72, 1.95, 4.4, { cast: false });
+    }
+    box(exterior, 8.7, 0.12, 0.12, mat.dark, VX - 1.6, 3.36, 4.4, { cast: false });
+    box(exterior, 8.7, 0.12, 0.12, mat.dark, VX - 1.6, 0.48, 4.4, { cast: false });
+
+    // entrance door
+    box(exterior, 1.25, 2.45, 0.12, mat.wood, VX + 4.45, 1.62, 4.52);
+    box(exterior, 0.06, 0.5, 0.06, mat.gold, VX + 4.92, 1.55, 4.6, { cast: false });
+    box(exterior, 1.5, 0.14, 0.5, mat.stone, VX + 4.45, 3.3, 4.6, { cast: false });
+
+    // entrance steps
+    box(exterior, 3.0, 0.18, 1.2, mat.stone, VX + 4.45, 0.39, 5.2, { cast: false });
+    box(exterior, 3.4, 0.18, 1.2, mat.stone, VX + 4.45, 0.21, 6.2, { cast: false });
+    box(exterior, 3.8, 0.18, 1.2, mat.stone, VX + 4.45, 0.03, 7.2, { cast: false });
+
+    // floor slab between levels
+    box(exterior, 13.2, 0.32, 10.2, mat.plaster2, VX, GROUND_H + 0.56, 0);
+
+    // ---- upper floor ----
+    box(exterior, 12.6, UPPER_H, 8, mat.plaster, VX, GROUND_H + 0.72 + UPPER_H / 2, -0.6);
+    // upper glass front
+    const upperGlass = plane(exterior, 11.4, 2.4, mat.glass, VX, GROUND_H + 2.1, 3.35, 0, 0);
+    upperGlass.castShadow = false;
+    plane(exterior, 11.0, 2.2, mat.glow, VX, GROUND_H + 2.1, 3.2, 0, 0);
+    for (let i = 0; i <= 6; i++) {
+      box(exterior, 0.07, 2.5, 0.09, mat.dark, VX - 5.4 + i * 1.8, GROUND_H + 2.1, 3.42, { cast: false });
+    }
+
+    // cantilevered terrace + glass balustrade
+    box(exterior, 6.4, 0.24, 3.4, mat.stone, VX + 1.6, GROUND_H + 0.7, 4.6);
+    const rail = plane(exterior, 6.2, 1.05, mat.glass, VX + 1.6, GROUND_H + 1.35, 6.28, 0, 0);
+    rail.castShadow = false;
+    box(exterior, 6.4, 0.07, 0.07, mat.gold, VX + 1.6, GROUND_H + 1.9, 6.28, { cast: false });
+
+    // roof
+    box(exterior, 13.6, 0.34, 9, mat.plaster2, VX, GROUND_H + 0.72 + UPPER_H + 0.1, -0.6);
+    box(exterior, 13.8, 0.12, 9.2, mat.stone, VX, GROUND_H + 0.72 + UPPER_H + 0.3, -0.6, { cast: false });
+
+    // vertical stone accent + warm sconces
+    box(exterior, 0.9, GROUND_H + UPPER_H + 0.7, 0.4, mat.stone, VX - 6.1, (GROUND_H + UPPER_H) / 2 + 0.6, 4.35);
+    for (let i = 0; i < 4; i++) {
+      const s = box(exterior, 0.1, 0.1, 0.1, mat.gold, VX - 6.1, 1.2 + i * 1.8, 4.6, { cast: false });
+      s.material = new THREE.MeshBasicMaterial({ color: 0xffd9a0 });
+    }
+
+    // interior warm lights behind the glass
+    const glowA = new THREE.PointLight(0xffcf9a, 26, 16, 2);
+    glowA.position.set(VX - 2, 2.2, 2.4);
+    exterior.add(glowA);
+    const glowB = new THREE.PointLight(0xffd7ae, 20, 14, 2);
+    glowB.position.set(VX + 1, GROUND_H + 2.2, 1.6);
+    exterior.add(glowB);
+
+    /* ---------------- pool ---------------- */
+    const poolX = 9, poolZ = 6.4;
+    box(exterior, 10.4, 0.5, 5.6, mat.stone, poolX, 0.05, poolZ, { cast: false });
+    box(exterior, 9.2, 0.6, 4.4, new THREE.MeshStandardMaterial({ color: 0x0d5f74, roughness: 0.5 }), poolX, 0.06, poolZ, { cast: false });
+
+    const poolGeo = new THREE.PlaneGeometry(9.2, 4.4, 26, 14);
+    const poolWater = new THREE.Mesh(poolGeo, mat.water);
+    poolWater.rotation.x = -Math.PI / 2;
+    poolWater.position.set(poolX, 0.26, poolZ);
+    poolWater.receiveShadow = true;
+    exterior.add(poolWater);
+    const poolBase = poolGeo.attributes.position.array.slice();
+
+    // loungers
+    [-1, 1].forEach((dir, i) => {
+      const lx = poolX + dir * 5.9;
+      box(exterior, 1.9, 0.16, 0.75, mat.white, lx, 0.42, poolZ + i * 0.9);
+      box(exterior, 0.7, 0.6, 0.75, mat.white, lx - 0.75, 0.72, poolZ + i * 0.9, { ry: 0.25 });
+      box(exterior, 0.1, 0.42, 0.1, mat.gold, lx, 0.2, poolZ + i * 0.9, { cast: false });
+    });
+
+    /* ---------------- landscaping ---------------- */
+    function palm(x, z, scale) {
+      const g = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.28, 5.4, 8), mat.woodLight);
+      trunk.position.y = 2.7;
+      trunk.castShadow = true;
+      trunk.rotation.z = 0.06;
+      g.add(trunk);
+      for (let i = 0; i < 9; i++) {
+        const frond = new THREE.Mesh(new THREE.ConeGeometry(0.34, 2.7, 4, 1, true), mat.foliage);
+        frond.position.set(0, 5.35, 0);
+        frond.rotation.z = Math.PI / 2.6;
+        frond.rotation.y = (i / 9) * Math.PI * 2;
+        frond.translateY(0.9);
+        frond.castShadow = true;
+        g.add(frond);
+      }
+      g.position.set(x, 0, z);
+      g.scale.setScalar(scale || 1);
+      exterior.add(g);
+      return g;
+    }
+    palm(-11.5, 7.5, 1.05);
+    palm(15.5, 2.5, 0.92);
+    palm(2.2, 11.5, 0.8);
+    palm(-13.5, -4, 0.85);
+
+    function planter(x, z, w, d) {
+      box(exterior, w, 0.6, d, mat.stoneDark, x, 0.3, z, { cast: false });
+      const shrub = new THREE.Mesh(new THREE.IcosahedronGeometry(Math.min(w, d) * 0.55, 1), mat.foliage2);
+      shrub.position.set(x, 0.85, z);
+      shrub.castShadow = true;
+      exterior.add(shrub);
+    }
+    planter(-8.6, 8.2, 2.4, 1.2);
+    planter(4.5, 9.4, 2.0, 1.2);
+    planter(-13.2, 12.5, 2.6, 1.4);
+
+    /* ==================================================================
+       INTERIOR — three furnished rooms on a separate stage
+       ================================================================== */
+    const interior = new THREE.Group();
+    interior.visible = false;
+    scene.add(interior);
+
+    const seaViewMat = (() => {
+      const c = document.createElement('canvas');
+      c.width = 4; c.height = 128;
+      const g = c.getContext('2d');
+      const lg = g.createLinearGradient(0, 0, 0, 128);
+      lg.addColorStop(0, '#bfd7ea');
+      lg.addColorStop(0.5, '#9dc0d6');
+      lg.addColorStop(0.52, '#3d7f96');
+      lg.addColorStop(1, '#1d4c5e');
+      g.fillStyle = lg; g.fillRect(0, 0, 4, 128);
+      const tex = new THREE.CanvasTexture(c);
+      if ('colorSpace' in tex) tex.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshBasicMaterial({ map: tex });
+    })();
+
+    /** Builds a room shell: floor, ceiling, three walls and a window wall. */
+    function shell(w, d, h, floorMat) {
+      const g = new THREE.Group();
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0xefe9de, roughness: 0.92, side: THREE.DoubleSide });
+      const ceilMat = new THREE.MeshStandardMaterial({ color: 0xf7f3ec, roughness: 0.95, side: THREE.DoubleSide });
+
+      plane(g, w, d, floorMat || mat.deck, 0, 0, 0, -Math.PI / 2, 0);
+      plane(g, w, d, ceilMat, 0, h, 0, Math.PI / 2, 0);
+      plane(g, w, h, wallMat, 0, h / 2, -d / 2, 0, 0);
+      plane(g, d, h, wallMat, -w / 2, h / 2, 0, 0, Math.PI / 2);
+      plane(g, d, h, wallMat, w / 2, h / 2, 0, 0, -Math.PI / 2);
+
+      // window wall (front, +z) built around an opening
+      const openW = w * 0.74;
+      const sillH = 0.35;
+      const topH = 0.35;
+      const sideW = (w - openW) / 2;
+      plane(g, sideW, h, wallMat, -w / 2 + sideW / 2, h / 2, d / 2, 0, 0);
+      plane(g, sideW, h, wallMat, w / 2 - sideW / 2, h / 2, d / 2, 0, 0);
+      plane(g, openW, sillH, wallMat, 0, sillH / 2, d / 2, 0, 0);
+      plane(g, openW, topH, wallMat, 0, h - topH / 2, d / 2, 0, 0);
+
+      // glass + view
+      const glass = plane(g, openW, h - sillH - topH, mat.glass, 0, sillH + (h - sillH - topH) / 2, d / 2 - 0.02, 0, 0);
+      glass.castShadow = false;
+      plane(g, openW * 1.5, (h - sillH - topH) * 1.6, seaViewMat, 0, sillH + (h - sillH - topH) / 2, d / 2 + 1.6, 0, 0);
+      box(g, 0.08, h - sillH - topH, 0.1, mat.dark, -openW / 4, sillH + (h - sillH - topH) / 2, d / 2 - 0.04, { cast: false });
+      box(g, 0.08, h - sillH - topH, 0.1, mat.dark, openW / 4, sillH + (h - sillH - topH) / 2, d / 2 - 0.04, { cast: false });
+
+      // skirting + ceiling cove
+      box(g, w, 0.08, 0.06, mat.plaster2, 0, 0.04, -d / 2 + 0.04, { cast: false });
+      const cove = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, 0.06, 0.06), new THREE.MeshBasicMaterial({ color: 0xffe2b8 }));
+      cove.position.set(0, h - 0.12, -d / 2 + 0.3);
+      g.add(cove);
+      return g;
+    }
+
+    function sofa(g, x, z, ry, scale) {
+      const s = scale || 1;
+      const grp = new THREE.Group();
+      box(grp, 2.6, 0.42, 1.0, mat.fabric, 0, 0.3, 0);
+      box(grp, 2.6, 0.62, 0.28, mat.fabric, 0, 0.72, -0.42);
+      box(grp, 0.28, 0.5, 1.0, mat.fabric, -1.3, 0.55, 0);
+      box(grp, 0.28, 0.5, 1.0, mat.fabric, 1.3, 0.55, 0);
+      for (let i = -1; i <= 1; i++) box(grp, 0.78, 0.16, 0.82, mat.white, i * 0.84, 0.58, 0.04);
+      box(grp, 0.5, 0.34, 0.14, mat.fabricDark, -0.85, 0.78, -0.2, { ry: 0.2 });
+      box(grp, 0.5, 0.34, 0.14, mat.fabricDark, 0.9, 0.78, -0.2, { ry: -0.15 });
+      grp.position.set(x, 0, z);
+      grp.rotation.y = ry || 0;
+      grp.scale.setScalar(s);
+      g.add(grp);
+      return grp;
+    }
+
+    function armchair(g, x, z, ry) {
+      const grp = new THREE.Group();
+      box(grp, 0.95, 0.4, 0.95, mat.fabricDark, 0, 0.32, 0);
+      box(grp, 0.95, 0.62, 0.2, mat.fabricDark, 0, 0.68, -0.38);
+      box(grp, 0.8, 0.14, 0.8, mat.fabric, 0, 0.54, 0.04);
+      grp.position.set(x, 0, z);
+      grp.rotation.y = ry || 0;
+      g.add(grp);
+    }
+
+    function table(g, x, z, w, d, h, m) {
+      box(g, w, 0.1, d, m || mat.marble, x, h, z);
+      const legs = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+      legs.forEach(([sx, sz]) => box(g, 0.07, h, 0.07, mat.gold, x + sx * (w / 2 - 0.12), h / 2, z + sz * (d / 2 - 0.12), { cast: false }));
+    }
+
+    function plant(g, x, z, s) {
+      const sc = s || 1;
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.22, 0.42, 12), mat.stoneDark);
+      pot.position.set(x, 0.21, z); pot.castShadow = true; g.add(pot);
+      const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 1), mat.foliage);
+      bush.position.set(x, 0.85, z); bush.castShadow = true; g.add(bush);
+      const bush2 = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 1), mat.foliage2);
+      bush2.position.set(x + 0.22, 1.16, z - 0.1); bush2.castShadow = true; g.add(bush2);
+      pot.scale.setScalar(sc); bush.scale.setScalar(sc); bush2.scale.setScalar(sc);
+    }
+
+    function artFrame(g, x, y, z, w, h, color, ry) {
+      box(g, w + 0.12, h + 0.12, 0.06, mat.gold, x, y, z, { ry: ry || 0, cast: false });
+      box(g, w, h, 0.04, new THREE.MeshStandardMaterial({ color, roughness: 0.8 }), x, y, z + 0.02, { ry: ry || 0, cast: false });
+    }
+
+    /* ---- living room ---- */
+    const living = shell(9.5, 6.2, 3.4, new THREE.MeshStandardMaterial({ color: 0xd6cdbe, roughness: 0.72 }));
+    living.position.set(0, 0, 0);
+    interior.add(living);
+
+    plane(living, 5.4, 3.6, new THREE.MeshStandardMaterial({ color: 0xb9a98f, roughness: 1 }), 0, 0.01, 0.2, -Math.PI / 2, 0);
+    sofa(living, 0, -0.5, 0, 1);
+    armchair(living, -2.9, 1.1, 1.1);
+    armchair(living, 2.9, 1.1, -1.1);
+    table(living, 0, 1.35, 1.7, 0.9, 0.42, mat.marble);
+    box(living, 3.4, 0.7, 0.4, mat.wood, 0, 0.35, -2.85);          // media console
+    box(living, 2.1, 1.2, 0.08, mat.dark, 0, 1.6, -3.02);          // TV
+    artFrame(living, -3.4, 2.2, -3.02, 1.5, 1.1, 0x6c7f8f);
+    artFrame(living, 3.4, 2.2, -3.02, 1.5, 1.1, 0x8a6b52);
+    plant(living, 4.1, -2.2, 1.15);
+    plant(living, -4.2, -2.3, 0.95);
+    // floor lamp
+    box(living, 0.05, 1.7, 0.05, mat.gold, -4.3, 0.85, 2.2, { cast: false });
+    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.34, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe0b0, side: THREE.DoubleSide }));
+    shade.position.set(-4.3, 1.8, 2.2);
+    living.add(shade);
+    // coffee table books
+    box(living, 0.34, 0.05, 0.26, mat.gold, -0.3, 0.5, 1.3, { cast: false });
+    const lLight = new THREE.PointLight(0xffd3a0, 30, 16, 2);
+    lLight.position.set(0, 2.6, 0.6);
+    living.add(lLight);
+    const lLight2 = new THREE.PointLight(0xfff0d8, 14, 10, 2);
+    lLight2.position.set(0, 2.4, 2.4);
+    living.add(lLight2);
+
+    /* ---- kitchen ---- */
+    const kitchen = shell(6.4, 4.2, 3.2, new THREE.MeshStandardMaterial({ color: 0x3b3a40, roughness: 0.45 }));
+    kitchen.position.set(30, 0, 0);
+    interior.add(kitchen);
+
+    // back counter run
+    box(kitchen, 5.6, 0.86, 0.62, mat.wood, 0, 0.43, -1.62);
+    box(kitchen, 5.8, 0.08, 0.7, mat.marble, 0, 0.9, -1.62);
+    box(kitchen, 5.6, 0.9, 0.34, mat.white, 0, 2.35, -1.78);
+    box(kitchen, 5.6, 0.6, 0.04, mat.marble, 0, 1.45, -1.8);
+    // island
+    box(kitchen, 3.2, 0.88, 1.0, mat.woodLight, 0, 0.44, 0.1);
+    box(kitchen, 3.4, 0.09, 1.15, mat.marble, 0, 0.93, 0.1);
+    // stools
+    [-1, 0, 1].forEach((i) => {
+      box(kitchen, 0.34, 0.06, 0.34, mat.fabricDark, i * 1.0, 0.62, 0.95, { cast: false });
+      box(kitchen, 0.05, 0.62, 0.05, mat.gold, i * 1.0, 0.31, 0.95, { cast: false });
+    });
+    // pendants
+    [-1.0, 0, 1.0].forEach((x) => {
+      box(kitchen, 0.02, 0.7, 0.02, mat.gold, x, 2.6, 0.1, { cast: false });
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffe3b6 }));
+      bulb.position.set(x, 2.2, 0.1);
+      kitchen.add(bulb);
+    });
+    // tall fridge / pantry
+    box(kitchen, 0.9, 2.4, 0.6, mat.white, -2.65, 1.2, -1.5);
+    box(kitchen, 0.06, 0.9, 0.06, mat.gold, -2.2, 1.6, -1.18, { cast: false });
+    plant(kitchen, 2.6, -1.4, 0.8);
+    const kLight = new THREE.PointLight(0xffe0b8, 24, 14, 2);
+    kLight.position.set(0, 2.6, 0.6);
+    kitchen.add(kLight);
+
+    /* ---- master suite ---- */
+    const master = shell(7.2, 5.4, 3.3, new THREE.MeshStandardMaterial({ color: 0xbfae95, roughness: 0.9 }));
+    master.position.set(0, 0, -30);
+    interior.add(master);
+
+    box(master, 2.6, 1.0, 0.16, mat.wood, 0, 0.9, -2.35);              // headboard
+    box(master, 2.5, 0.36, 2.1, mat.wood, 0, 0.36, -1.4);              // bed base
+    box(master, 2.4, 0.26, 2.0, mat.white, 0, 0.66, -1.4);             // mattress
+    box(master, 2.44, 0.14, 1.5, mat.fabricDark, 0, 0.82, -1.1);       // duvet
+    box(master, 0.9, 0.18, 0.5, mat.white, -0.6, 0.9, -2.15);          // pillows
+    box(master, 0.9, 0.18, 0.5, mat.white, 0.6, 0.9, -2.15);
+    [-1.9, 1.9].forEach((x) => {
+      box(master, 0.6, 0.5, 0.5, mat.wood, x, 0.25, -2.15);
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffdfb2 }));
+      lamp.position.set(x, 0.65, -2.15);
+      master.add(lamp);
+    });
+    box(master, 3.2, 0.06, 2.6, new THREE.MeshStandardMaterial({ color: 0xa9a096, roughness: 1 }), 0, 0.03, -0.9, { cast: false });
+    // wardrobe
+    box(master, 0.6, 2.4, 3.0, mat.wood, -3.1, 1.2, -0.6);
+    for (let i = 0; i < 3; i++) box(master, 0.04, 2.2, 0.9, mat.woodLight, -2.78, 1.2, -1.6 + i * 1.0, { cast: false });
+    artFrame(master, 0, 2.35, -2.55, 1.6, 1.0, 0x7c8b7a);
+    plant(master, 3.0, -2.0, 0.9);
+    table(master, 2.2, 1.6, 0.8, 0.5, 0.5, mat.wood);
+    const mLight = new THREE.PointLight(0xffd8ab, 26, 15, 2);
+    mLight.position.set(0, 2.7, 0.4);
+    master.add(mLight);
+
+    /* ==================================================================
+       CAMERA CONTROL
+       ================================================================== */
+    const state = {
+      mode: 'exterior',            // exterior | transition | interior
+      room: 'living',
+      tweening: false,
+      yaw: 0,
+      pitch: 0,
+      targetYaw: 0,
+      targetPitch: 0,
+      dragging: false
+    };
+
+    const EXT = {
+      target: new THREE.Vector3(-5.5, 3.7, 0),
+      radius: 24,
+      baseAz: Math.atan2(18.6, 21.5),
+      baseEl: 0.30
+    };
+    const rooms = {
+      living:  { pos: new THREE.Vector3(0, 1.62, 2.35),  look: new THREE.Vector3(0, 1.5, -2) },
+      kitchen: { pos: new THREE.Vector3(30, 1.62, 1.55), look: new THREE.Vector3(30, 1.4, -2) },
+      master:  { pos: new THREE.Vector3(0, 1.6, -27.4),  look: new THREE.Vector3(0, 1.4, -31) }
+    };
+
+    let pointer = { x: 0, y: 0 };
+    let smooth = { x: 0, y: 0 };
+    let scrollRot = 0;
+
+    function tweenCamera(toPos, toLook, dur) {
+      return new Promise((resolve) => {
+        const fromPos = camera.position.clone();
+        const fromDir = new THREE.Vector3();
+        camera.getWorldDirection(fromDir);
+        const fromLook = fromPos.clone().add(fromDir.multiplyScalar(8));
+        const t0 = performance.now();
+        state.tweening = true;
+        const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+        function step(now) {
+          const k = clamp((now - t0) / dur, 0, 1);
+          const e = ease(k);
+          camera.position.lerpVectors(fromPos, toPos, e);
+          const look = new THREE.Vector3().lerpVectors(fromLook, toLook, e);
+          camera.lookAt(look);
+          if (k < 1) requestAnimationFrame(step);
+          else { state.tweening = false; resolve(); }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function veil(on, ms) {
+      veilEl.style.transitionDuration = (ms || 300) + 'ms';
+      veilEl.classList.toggle('is-on', on);
+    }
+
+    /* ---------------- HUD ---------------- */
+    function renderHudRooms() {
+      const t = (k) => window.Mi ? window.Mi.t(k) : k;
+      hudRooms.innerHTML = D.rooms.map((r) =>
+        `<button class="hud-room${r.id === state.room ? ' is-active' : ''}" type="button" data-room="${r.id}">${t('rooms.' + r.id)}</button>`
+      ).join('');
+    }
+    function updateRoomInfo() {
+      const t = (k) => window.Mi ? window.Mi.t(k) : k;
+      const L = (o) => (window.Mi ? window.Mi.L(o) : o.en);
+      const room = D.rooms.find((r) => r.id === state.room) || D.rooms[0];
+      document.getElementById('hud-room-name').textContent = L(room.name);
+      document.getElementById('hud-room-dims').textContent = L(room.dims);
+      document.getElementById('hud-room-materials').textContent = L(room.materials);
+      Array.from(hudRooms.children).forEach((b) =>
+        b.classList.toggle('is-active', b.dataset.room === state.room)
+      );
+      hud.setAttribute('aria-hidden', state.mode === 'interior' ? 'false' : 'true');
+      void t;
+    }
+
+    function applyRoomInstant(id) {
+      state.room = id;
+      state.yaw = state.targetYaw = 0;
+      state.pitch = state.targetPitch = 0;
+      if (id === 'pool') {
+        interior.visible = false;
+        exterior.visible = true;
+        camera.position.set(13.5, 2.7, 13.5);
+        camera.lookAt(new THREE.Vector3(5, 0.9, 4.5));
+      } else {
+        interior.visible = true;
+        exterior.visible = false;
+        const r = rooms[id] || rooms.living;
+        camera.position.copy(r.pos);
+        camera.lookAt(r.look);
+      }
+      updateRoomInfo();
+    }
+
+    async function setRoom(id) {
+      if (state.mode !== 'interior') return;
+      if (id === state.room) return;
+      state.mode = 'transition';
+      veil(true, 220);
+      await wait(230);
+      applyRoomInstant(id);
+      state.mode = 'interior';
+      veil(false, 420);
+    }
+
+    async function enter(roomId) {
+      if (state.mode === 'interior') { setRoom(roomId || 'living'); return; }
+      if (state.mode === 'transition' || !api.ready) return;
+      state.mode = 'transition';
+      hud.classList.remove('is-active');
+      hotspotsEl.classList.add('is-hidden');
+      hero.classList.add('is-inside');
+
+      const door = new THREE.Vector3(VX + 4.45, 1.9, 13.5);
+      const doorLook = new THREE.Vector3(VX + 4.45, 1.5, 4.6);
+      await tweenCamera(door, doorLook, reduceMotion ? 200 : 1500);
+      if (state.mode !== 'transition') return;
+      await tweenCamera(new THREE.Vector3(VX + 4.45, 1.55, 6.4), new THREE.Vector3(VX + 4.45, 1.5, 0), reduceMotion ? 150 : 1000);
+      veil(true, 200);
+      await wait(210);
+      applyRoomInstant(roomId === 'entrance' || roomId === 'terrace' ? (roomId === 'terrace' ? 'pool' : 'living') : (roomId || 'living'));
+      state.mode = 'interior';
+      hud.classList.add('is-active');
+      veil(false, 700);
+      updateRoomInfo();
+    }
+
+    async function exit() {
+      if (state.mode !== 'interior') return;
+      state.mode = 'transition';
+      veil(true, 260);
+      await wait(270);
+      interior.visible = false;
+      exterior.visible = true;
+      camera.position.set(VX + 4.45, 2.0, 11.5);
+      camera.lookAt(new THREE.Vector3(VX + 4.45, 1.6, 4.4));
+      state.mode = 'exterior';
+      hud.classList.remove('is-active');
+      hud.setAttribute('aria-hidden', 'true');
+      hero.classList.remove('is-inside');
+      hotspotsEl.classList.remove('is-hidden');
+      veil(false, 650);
+      await tweenCamera(
+        new THREE.Vector3(EXT.target.x + EXT.radius * Math.cos(EXT.baseEl) * Math.sin(EXT.baseAz),
+                          EXT.target.y + EXT.radius * Math.sin(EXT.baseEl),
+                          EXT.target.z + EXT.radius * Math.cos(EXT.baseEl) * Math.cos(EXT.baseAz)),
+        EXT.target,
+        reduceMotion ? 250 : 1700
+      );
+      state.mode = 'exterior';
+    }
+
+    /* ---------------- hotspots ---------------- */
+    const hotspotAnchors = [
+      { el: hotspotsEl.querySelector('[data-enter="living"]'), pos: new THREE.Vector3(VX - 2.2, 2.2, 4.9) },
+      { el: hotspotsEl.querySelector('[data-enter="entrance"]'), pos: new THREE.Vector3(VX + 4.45, 1.6, 5.4) },
+      { el: hotspotsEl.querySelector('[data-enter="terrace"]'), pos: new THREE.Vector3(VX + 1.6, GROUND_H + 1.6, 6.4) }
+    ];
+
+    const projV = new THREE.Vector3();
+    function updateHotspots() {
+      if (state.mode !== 'exterior') return;
+      const rect = hero.getBoundingClientRect();
+      hotspotAnchors.forEach((h) => {
+        projV.copy(h.pos).project(camera);
+        const behind = projV.z > 1;
+        const x = (projV.x * 0.5 + 0.5) * rect.width;
+        const y = (-projV.y * 0.5 + 0.5) * rect.height;
+        const inView = !behind && x > -60 && x < rect.width + 60 && y > -40 && y < rect.height + 40;
+        h.el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        h.el.style.opacity = inView ? '1' : '0';
+        h.el.classList.toggle('is-behind', !inView);
+      });
+    }
+
+    /* ---------------- interaction ---------------- */
+    let down = null;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      down = { x: e.clientX, y: e.clientY, t: performance.now() };
+      state.dragging = true;
+      canvas.classList.add('is-dragging');
+      canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      if (down && state.mode === 'interior') {
+        const dx = e.clientX - down.lastX || 0;
+        const dy = e.clientY - down.lastY || 0;
+        state.targetYaw -= dx * 0.0042;
+        state.targetPitch = clamp(state.targetPitch - dy * 0.0035, -0.85, 0.85);
+        down.lastX = e.clientX;
+        down.lastY = e.clientY;
+      } else if (down) {
+        down.lastX = e.clientX;
+        down.lastY = e.clientY;
+      }
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      state.dragging = false;
+      canvas.classList.remove('is-dragging');
+      const moved = down ? Math.hypot(e.clientX - down.x, e.clientY - down.y) : 0;
+      const quick = down ? performance.now() - down.t < 600 : false;
+      down = null;
+      if (state.mode !== 'exterior' || moved > 8 || !quick) return;
+
+      // click directly on the building → enter
+      const rect = hero.getBoundingClientRect();
+      const ndc = new THREE.Vector2(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -((e.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      const ray = new THREE.Raycaster();
+      ray.setFromCamera(ndc, camera);
+      const hits = ray.intersectObjects(exterior.children, true);
+      if (hits.length) enter('living');
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      pointer.x = 0; pointer.y = 0;
+      state.dragging = false;
+      canvas.classList.remove('is-dragging');
+    });
+
+    hotspotsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-enter]');
+      if (btn) enter(btn.dataset.enter);
+    });
+    hudRooms.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-room]');
+      if (btn) setRoom(btn.dataset.room);
+    });
+    document.getElementById('enter-villa').addEventListener('click', () => enter('living'));
+    document.getElementById('exit-villa').addEventListener('click', exit);
+
+    /* ---------------- resize + loop ---------------- */
+    let visible = true;
+    function resize() {
+      const rect = hero.getBoundingClientRect();
+      const w = Math.max(1, rect.width);
+      const h = Math.max(1, rect.height);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+      }, { threshold: 0.02 }).observe(hero);
+    }
+    document.addEventListener('visibilitychange', () => {
+      visible = !document.hidden;
+    });
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!visible) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const time = clock.elapsedTime;
+
+      if (state.mode === 'exterior' && !state.tweening) {
+        smooth.x += (pointer.x - smooth.x) * 0.06;
+        smooth.y += (pointer.y - smooth.y) * 0.06;
+        const heroH = hero.offsetHeight || 1;
+        scrollRot += ((window.scrollY / heroH) * 0.75 - scrollRot) * 0.08;
+        const az = EXT.baseAz + smooth.x * 0.34 + scrollRot;
+        const el = clamp(EXT.baseEl + smooth.y * 0.10, 0.06, 0.75);
+        camera.position.set(
+          EXT.target.x + EXT.radius * Math.cos(el) * Math.sin(az),
+          EXT.target.y + EXT.radius * Math.sin(el),
+          EXT.target.z + EXT.radius * Math.cos(el) * Math.cos(az)
+        );
+        camera.lookAt(EXT.target);
+        updateHotspots();
+      } else if (state.mode === 'interior') {
+        state.yaw += (state.targetYaw - state.yaw) * 0.09;
+        state.pitch += (state.targetPitch - state.pitch) * 0.09;
+        if (state.room !== 'pool') {
+          const r = rooms[state.room] || rooms.living;
+          const bob = reduceMotion ? 0 : Math.sin(time * 0.6) * 0.008;
+          camera.position.set(r.pos.x, r.pos.y + bob, r.pos.z);
+          const dir = new THREE.Vector3(
+            Math.sin(state.yaw) * Math.cos(state.pitch),
+            Math.sin(state.pitch),
+            -Math.cos(state.yaw) * Math.cos(state.pitch)
+          );
+          camera.lookAt(camera.position.clone().add(dir));
+        } else {
+          const az = smooth.x * 0.4;
+          camera.position.set(13.5 + Math.sin(az) * 1.6, 2.7, 13.5);
+          camera.lookAt(new THREE.Vector3(5, 0.9, 4.5));
+        }
+      }
+
+      // gentle pool shimmer
+      if (poolWater.visible) {
+        const pos = poolWater.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = poolBase[i * 3];
+          const y = poolBase[i * 3 + 1];
+          pos.array[i * 3 + 2] = Math.sin(x * 1.6 + time * 1.6) * 0.035 + Math.cos(y * 1.9 + time * 1.1) * 0.03;
+        }
+        pos.needsUpdate = true;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    api = window.Mi3D = {
+      enter,
+      exit,
+      setRoom,
+      ready: true
+    };
+
+    renderHudRooms();
+    updateRoomInfo();
+    animate();
+    loader.classList.add('is-done');
+    hero.classList.remove('is-3d-off');
+
+    window.addEventListener('mi:lang', () => {
+      renderHudRooms();
+      updateRoomInfo();
+    });
+  })();
+})();
+</script>
+</body>
+</html>
