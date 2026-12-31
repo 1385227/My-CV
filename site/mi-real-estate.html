@@ -553,6 +553,12 @@ html[dir="rtl"] .calc-result span{letter-spacing:0;text-transform:none;font-fami
 .footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}
 .footer-links a:hover{color:var(--gold-soft)}
 .footer-bottom{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.72rem;color:var(--muted-2)}
+/* Developer credit line */
+.footer-dev{margin-top:18px;display:flex;justify-content:center;text-align:center}
+.footer-credit{font-size:.74rem;letter-spacing:.02em;color:var(--muted-2)}
+html[dir="rtl"] .footer-credit{font-family:var(--font-fa);font-size:.8rem}
+.footer-credit a{color:var(--gold-soft);border-bottom:1px solid rgba(212,175,55,.34);padding-bottom:1px;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.footer-credit a:hover{color:var(--gold);border-color:var(--gold)}
 
 /* ---------- 12. Responsive ---------- */
 @media (max-width:1080px){
@@ -851,6 +857,12 @@ html[dir="rtl"] .contact-list li{flex-direction:row}
     <span data-i18n="footer.address">Mi Real Estate — Maslak, Istanbul &amp; Lara, Antalya, Turkey</span>
     <span data-i18n="footer.rights">© 2026 Mi Real Estate. All rights reserved.</span>
   </div>
+  <div class="footer-dev">
+    <p class="footer-credit">
+      <span data-i18n="footer.creditPrefix">Designed &amp; Developed by</span>
+      <a href="https://miladsultani-cv.rf.gd" target="_blank" rel="noopener noreferrer" data-i18n="footer.creditName">Milad Sultani</a>
+    </p>
+  </div>
 </footer>
 
 <!-- ======================= PROPERTY MODAL ======================= -->
@@ -1110,6 +1122,8 @@ const SITE_DATA = {
 
       'footer.address': 'Mi Real Estate — Maslak, Istanbul & Lara, Antalya, Turkey',
       'footer.rights': '© 2026 Mi Real Estate. All rights reserved.',
+      'footer.creditPrefix': 'Designed & Developed by',
+      'footer.creditName': 'Milad Sultani',
 
       'rooms.living': 'Living Room',
       'rooms.kitchen': 'Designer Kitchen',
@@ -1244,6 +1258,8 @@ const SITE_DATA = {
 
       'footer.address': 'املاک Mi — ماسلاک، استانبول و لارا، آنتالیا، ترکیه',
       'footer.rights': '© ۲۰۲۶ املاک Mi. تمام حقوق محفوظ است.',
+      'footer.creditPrefix': 'طراح و توسعه‌دهنده سایت:',
+      'footer.creditName': 'میلاد سلطانی',
 
       'rooms.living': 'سالن پذیرایی',
       'rooms.kitchen': 'آشپزخانه',
